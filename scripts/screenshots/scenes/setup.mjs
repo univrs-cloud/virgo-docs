@@ -166,15 +166,11 @@ const pages = {
 		const installing = { poolUsedPercent: FRESH_POOL_USED_PERCENT, isRegistered: true };
 		const page = await newPage(browser, viewport);
 
-		backend.setState(nodeState(backend.getTopologies, { ...installing, jobs: [apps.downloadingJob('wetty', 40), apps.queuedJob('authelia'), apps.queuedJob('traefik')] }));
-		await openStep(page, backend.url, '/apps', 'apps');
-		await capture.viewport(page, 'apps-terminal');
-
-		backend.setState(nodeState(backend.getTopologies, { ...installing, runningApps: ['wetty'], jobs: [apps.downloadingJob('authelia', 65), apps.queuedJob('traefik')] }));
+		backend.setState(nodeState(backend.getTopologies, { ...installing, jobs: [apps.downloadingJob('authelia', 65), apps.queuedJob('traefik')] }));
 		await openStep(page, backend.url, '/apps', 'apps');
 		await capture.viewport(page, 'apps-authelia');
 
-		backend.setState(nodeState(backend.getTopologies, { ...installing, runningApps: ['wetty', 'authelia'], jobs: [apps.installingJob('traefik')] }));
+		backend.setState(nodeState(backend.getTopologies, { ...installing, runningApps: ['authelia'], jobs: [apps.installingJob('traefik')] }));
 		await openStep(page, backend.url, '/apps', 'apps');
 		await capture.viewport(page, 'apps-traefik');
 

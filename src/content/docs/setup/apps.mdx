@@ -7,21 +7,18 @@ sidebar:
 
 The node installs its core apps onto the pool by itself, one at a time:
 
-- **Terminal** opens a shell on the node from the browser.
 - **Authelia** owns the accounts everything else signs in with.
 - **Traefik** answers on the node's name and routes to its apps.
 
-Each app is downloaded and then installed. The app being worked on shows what it is doing, and the ones after it wait their turn.
+Each app is downloaded and then installed. The app being worked on shows what it is doing, and the one after it waits its turn.
 
-![Terminal downloading, the others waiting](../../../assets/setup/apps-terminal.png)
+![Authelia downloading, Traefik waiting](../../../assets/setup/apps-authelia.png)
 
-![Terminal running, Authelia downloading](../../../assets/setup/apps-authelia.png)
-
-![Terminal and Authelia running, Traefik installing](../../../assets/setup/apps-traefik.png)
+![Authelia running, Traefik installing](../../../assets/setup/apps-traefik.png)
 
 ## Certificate
 
-Once all three are running, setup waits for the node's certificate.
+Once both are running, setup waits for the node's certificate.
 
 <Tabs syncKey="domain">
 <TabItem label="Your own domain">
