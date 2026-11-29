@@ -78,7 +78,7 @@ Before updating, the node takes a snapshot of the app. If the new version does n
 
 ### Editing an app
 
-Some App center apps have settings that are safe to change after they are installed, such as their domain or their HTTPS certificate. Those apps have **Edit** in their menu, which opens a form with just those settings. Password fields start empty: leave them empty to keep the current password. Select **Update** to save the changes and restart the app.
+Some App center apps have settings that are safe to change after they are installed, such as their domain or their HTTPS certificate. Those apps have **Edit** in their menu, which opens a form with those settings. The other settings chosen at install are shown locked, so you can see how the app is set up; passwords that can't be changed are left out. Password fields start empty: leave them empty to keep the current password. Select **Update** to save the changes and restart the app.
 
 ![Editing Gitea](../../../../../assets/management/app-edit.png)
 
