@@ -3,7 +3,6 @@ import path from 'node:path';
 import * as settings from './settings.mjs';
 
 const CORE_APPS = {
-	wetty: { title: 'Terminal', category: 'Networking', icon: 'terminal.svg', router: 'wetty', host: 'terminal', embed: true },
 	authelia: { title: 'Authelia', category: 'System', icon: 'authelia.svg', router: 'authelia', host: 'auth', embed: false },
 	traefik: { title: 'Traefik', category: 'System', icon: 'traefik-proxy.svg', router: 'dashboard', host: 'traefik', embed: true }
 };
@@ -89,7 +88,6 @@ const EXAMPLE_APP = 'nextcloud';
 const APP_USAGE = {
 	traefik: { cpu: 0.42, memory: 48, rx: 1.2, tx: 2.4, data: 0.02, snapshots: 0.01 },
 	authelia: { cpu: 0.08, memory: 36, rx: 0.02, tx: 0.03, data: 0.01, snapshots: 0.004 },
-	wetty: { cpu: 0.02, memory: 24, rx: 0.002, tx: 0.004, data: 0.001, snapshots: 0.001 },
 	nextcloud: { cpu: 3.6, memory: 1180, rx: 3.1, tx: 8.4, data: 96, snapshots: 12.4 },
 	pihole: { cpu: 0.3, memory: 92, rx: 0.4, tx: 0.6, data: 0.2, snapshots: 0.05 },
 	'wg-easy': { cpu: 0.1, memory: 40, rx: 0.8, tx: 0.9, data: 0.01, snapshots: 0.002 },
@@ -204,22 +202,7 @@ const APP_LOG = [
 
 const TERMINAL_PROMPT = 'root@nextcloud:/# ';
 
-const WINDOW_APP = 'Terminal';
-const WINDOW_PROMPT = 'voyager@spica:~$ ';
-const WINDOW_LINES = [
-	`${WINDOW_PROMPT}uptime`,
-	' 17:40:12 up 5 days,  7:02,  1 user,  load average: 0.42, 0.38, 0.35',
-	`${WINDOW_PROMPT}<span class="cursor">&nbsp;</span>`
-];
-
-const windowPage = () => {
-	return `<!doctype html><html><head><meta charset="utf-8"><style>
-		html, body { height: 100%; margin: 0; background: #000; }
-		pre { margin: 0; padding: 4px 6px; color: #f0f0f0; font: 14px/1.25 ui-monospace, Menlo, Consolas, monospace; }
-		.cursor { background: #f0f0f0; }
-	</style></head><body><pre>${WINDOW_LINES.join('\n')}</pre></body></html>`;
-};
-
+const WINDOW_APP = 'Traefik';
 const expandVariables = (value) => {
 	return String(value ?? '').replace(/\$\{[^}:]*:-([^}]*)\}/g, '$1').replace(/\$\{[^}]*\}/g, '');
 };
@@ -728,7 +711,6 @@ export {
 	customAppConfig,
 	customApp,
 	WINDOW_APP,
-	windowPage,
 	appSnapshots,
 	nextcloudAppUpdates,
 	nextcloudAccounts,

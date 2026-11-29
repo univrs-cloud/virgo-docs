@@ -16,7 +16,7 @@ The **Host** card shows the name the node answers to: its hostname, cluster and 
 ![Editing the host](../../../../assets/management/network-host.png)
 
 :::caution
-Changing the host does not reconfigure the apps that are already installed. Traefik, Authelia and Terminal need their `DOMAIN` setting updated by hand.
+Changing the host does not reconfigure the apps that are already installed. Traefik and Authelia need their `DOMAIN` setting updated by hand.
 :::
 
 If another node on the network already belongs to a cluster, the cluster and domain are locked to that cluster.

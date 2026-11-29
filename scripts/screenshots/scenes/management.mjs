@@ -8,6 +8,7 @@ import * as settings from '../data/settings.mjs';
 import * as shares from '../data/shares.mjs';
 import * as shortcuts from '../data/shortcuts.mjs';
 import * as snapshotRules from '../data/snapshot_rules.mjs';
+import * as traefik from '../data/traefik.mjs';
 import * as updates from '../data/updates.mjs';
 import * as users from '../data/users.mjs';
 
@@ -130,7 +131,7 @@ const serveWindowPage = async (page, urls) => {
 	await page.setRequestInterception(true);
 	page.on('request', (request) => {
 		if (urls.some((url) => { return request.url().toLowerCase().startsWith(url.toLowerCase()); })) {
-			request.respond({ contentType: 'text/html', body: apps.windowPage() });
+			request.respond({ contentType: 'text/html', body: traefik.windowPage() });
 			return;
 		}
 
@@ -167,7 +168,8 @@ const appRow = (name) => { return `#apps tr[data-name="${name}"]`; };
 const appService = (id) => { return `#apps .details .service[data-id="${id}"]`; };
 const APP_FILTER = '#apps .dropdown:has(.filter-menu)';
 const APP_FILTER_MENU = '#apps .filter-menu.show';
-const STOPPED_APP = 'wetty';
+const STOPPED_APP = 'authelia';
+const TERMINAL_OUTPUT = 'voyager@spica:~$ uptime\r\n 14:28:03 up 12 days,  3:41,  1 user,  load average: 0.21, 0.18, 0.15\r\nvoyager@spica:~$ ';
 const RECOVERY_TAB = '#apps .details [data-app-tab="recovery"]';
 const ROLLBACK_BUTTON = `#apps .details [data-rollback-snapshot$="${apps.ROLLBACK_POINT}"]:not([disabled])`;
 const SNAPSHOT_SEARCH = '#apps .details .snapshot-search';
@@ -847,6 +849,16 @@ const pages = {
 		await page.click(`header .navbar .nav .windows > div:last-child ${WINDOW_ENTRY.split(' ').pop()}`);
 		await page.click(`${WINDOW_ENTRY}.active .unmaximize-window`);
 		await page.click(MENU_TOGGLE);
+		await sleep(SETTLE_MS);
+		await page.evaluate(({ width, height }) => {
+			const item = document.querySelector('u-window[active]');
+			const titlebar = item.renderRoot.querySelector('.titlebar').offsetHeight;
+			const bounds = item.parentElement;
+			item.width = width;
+			item.height = height + titlebar;
+			item.x = Math.round((bounds.clientWidth - item.width) / 2);
+			item.y = Math.round((bounds.clientHeight - item.height) / 2);
+		}, traefik.FLOATING_SIZE);
 		await page.mouse.move(0, 0);
 		await sleep(SETTLE_MS);
 		await capture.viewport(page, 'dashboard-window-floating');
@@ -949,6 +961,25 @@ const pages = {
 		backend.setState({ ...managedNode(backend), ups: upsFailed() });
 		await open(page, backend.url, '/', UPS_FAULT);
 		await capture.region(page, [UPS_ROW], 'ups-failed', TIGHT_PADDING);
+		await closePage(page);
+	},
+	terminal: async ({ browser, backend, capture, viewport }) => {
+		backend.setState({ ...managedNode(backend), hostTerminal: TERMINAL_OUTPUT });
+		const page = await signedInPage(browser, backend, viewport, users.owner());
+		await open(page, backend.url, '/', '#peer .node');
+		await page.evaluate(() => { localStorage.removeItem('terminal:maximized'); });
+		await waitForCharts(page);
+		await page.keyboard.down('Control');
+		await page.keyboard.press('Backquote');
+		await page.keyboard.up('Control');
+		await page.waitForFunction(() => { return document.querySelector('.terminal-drawer[open] .xterm-rows')?.textContent.includes('load average'); }, { timeout: 15000 });
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'terminal');
+
+		await page.evaluate(() => { document.querySelector('.terminal-drawer .maximize-terminal').click(); });
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'terminal-maximized');
+		await page.evaluate(() => { document.querySelector('.terminal-drawer .restore-terminal').click(); });
 		await closePage(page);
 	},
 	shortcuts: async ({ browser, backend, capture, viewport }) => {

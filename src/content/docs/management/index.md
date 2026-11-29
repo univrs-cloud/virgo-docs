@@ -41,6 +41,7 @@ The choice is remembered in this browser. A node opened [through your fleet](/ma
 
 - [Authentication](/management/authentication/): signing in and out, and what is gated by an account.
 - [Dashboard](/management/dashboard/): the node's status, its nodes, apps, shortcuts, folders and backup disks at a glance.
+- [Terminal](/management/terminal/): a command line on the node, opened over any page with a keyboard shortcut.
 - [UPS](/management/ups/): what the node does during a power cut, and when it shuts itself down.
 - Resources
   - [Apps](/management/resources/apps/): installing apps from the App center and managing them.
