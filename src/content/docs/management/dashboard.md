@@ -178,7 +178,7 @@ Select the check mark to save the order. It applies to everyone who opens the **
 
 ## Folders and backup disks
 
-The [folders](/management/resources/folders/) and [backup disks](/management/resources/time-capsule/) are listed with a bar showing how full each one is.
+The [folders](/management/resources/folders/) and [backup disks](/management/resources/time-capsule/) are listed with a bar showing how full each one is. One that is turned off is greyed out.
 
 ## Weather
 

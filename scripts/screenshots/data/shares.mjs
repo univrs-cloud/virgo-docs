@@ -95,6 +95,7 @@ const backupDisk = (now, { comment, user, machine, capacity, used, weeks, days, 
 		storage: usage(used, 0, compression),
 		isPrivate: true,
 		isBackupDisk: true,
+		isEnabled: true,
 		backups: [{ name: `${machine}.sparsebundle`, snapshots: history(now, { weeks, days }) }]
 	};
 };
@@ -115,7 +116,8 @@ const folder = ({ comment, users, capacity = APPS_DATASET_SIZE, used, snapshots 
 		cap: alloc / size * 100,
 		storage: (path ? usage(0, 0, 0) : usage(used, snapshots, compression)),
 		isPrivate: Boolean(users),
-		isBackupDisk: false
+		isBackupDisk: false,
+		isEnabled: true
 	};
 };
 

@@ -10,7 +10,7 @@ sidebar:
 
 ![The Folders page](../../../../../assets/management/folders.png)
 
-For each folder, the list shows its name and path, how many computers have it open right now, the users who can reach it, how much data it receives and sends per second, its capacity, how much of it is used and its [snapshots](/management/resources/folders/snapshots/). Hover over the number of computers to see who is connected and from which address. The icon in the snapshots column says whether snapshots are enabled, paused or disabled, followed by the space they take up; hover over it for details. Sort the list by name, traffic, capacity, usage or snapshots with the arrows in the column headers, and use **Search** to find a folder by its name, path or users.
+For each folder, the list shows its name and path, how many computers have it open right now, how much data it receives and sends per second, its capacity, how much of it is used, its [snapshots](/management/resources/folders/snapshots/) and a switch that turns it on or off. The dot on its icon is green while it is on. Hover over the number of computers to see who is connected and from which address. The icon in the snapshots column says whether snapshots are enabled, paused or disabled, followed by the space they take up; hover over it for details. Sort the list by name, traffic, capacity, usage or snapshots with the arrows in the column headers, and use **Search** to find a folder by its name, path or users.
 
 ![Who has a folder open](../../../../../assets/management/folders-clients.png)
 
@@ -75,6 +75,10 @@ Select a folder in the list to see it in detail.
 - **Clients:** the computers that have the folder open right now, with the user, the computer's address and how much data the folder receives from it and sends to it per second.
 
 **Protection** says how the folder's [snapshots](/management/resources/folders/snapshots/#snapshotting) are taken, and **Recovery** lists its [restore points](/management/resources/folders/snapshots/#restore-points) with how many it has. Select the arrow in the top left corner to go back to the list.
+
+## Turning a folder off
+
+Use the switch in the **State** column, or the one next to the menu in the folder's details, to turn a folder off without deleting it. Computers that have it open are disconnected right away, and nobody can open it until you turn it back on. While it is off, it no longer appears on the network and is greyed out on the **Dashboard**. It keeps its files and settings, and you can still edit it.
 
 ## Editing or deleting a folder
 

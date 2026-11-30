@@ -9,7 +9,7 @@ On a Mac, the node shows up as a **time capsule**. It holds **backup disks**, th
 
 ![The Time capsule page](../../../../assets/management/time-capsule.png)
 
-For each backup disk, the list shows its name, how many Macs are connected to it right now, the user who can reach it, how much data it receives and sends per second, its capacity, how much of it is used and how many backups Time Machine has stored in it. Hover over the number of Macs to see who is connected and from which address. Sort the list by name, traffic, capacity, usage or backups with the arrows in the column headers, and use **Search** to find a backup disk by its name or its user.
+For each backup disk, the list shows its name, how many Macs are connected to it right now, how much data it receives and sends per second, its capacity, how much of it is used, how many backups Time Machine has stored in it and a switch that turns it on or off. The dot on its icon is green while it is on. Hover over the number of Macs to see who is connected and from which address. Sort the list by name, traffic, capacity, usage or backups with the arrows in the column headers, and use **Search** to find a backup disk by its name or its user.
 
 Hover over the number of backups to see the latest and the oldest.
 
@@ -79,6 +79,10 @@ The **Backups** tab lists each Mac that backs up to the backup disk, with how ma
 Time Machine sees the capacity as the size of the backup disk. It keeps hourly backups for the past 24 hours, daily backups for the past month and weekly backups for all previous months. When the backup disk is full, it deletes the oldest backups to make room.
 
 Backup disks are not part of the pool's [snapshots](/management/system/storage/#usage). Time Machine keeps its own history, the backups counted in the list.
+
+## Turning a backup disk off
+
+Use the switch in the **State** column, or the one next to the menu in the backup disk's details, to turn a backup disk off without deleting it. A Mac backing up to it is disconnected right away, and Time Machine cannot reach it until you turn it back on. While it is off, Macs no longer find it on the network and it is greyed out on the **Dashboard**. It keeps its backups and settings, and you can still edit it.
 
 ## Editing or deleting a backup disk
 

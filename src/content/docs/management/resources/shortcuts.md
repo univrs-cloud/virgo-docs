@@ -40,7 +40,7 @@ As with the apps, private access applies from outside your local network. On you
 
 ## Turning a shortcut through the node off
 
-Use the switch in the **Status** column to turn off a shortcut through the node without deleting it. Its address stops working until you turn it back on, and on the **Dashboard** it is greyed out and cannot be opened. It keeps everything you entered, and you can still edit it while it is off.
+Use the switch in the **State** column to turn off a shortcut through the node without deleting it. Its address stops working until you turn it back on, and on the **Dashboard** it is greyed out and cannot be opened. It keeps everything you entered, and you can still edit it while it is off.
 
 ## Editing or deleting a shortcut
 
