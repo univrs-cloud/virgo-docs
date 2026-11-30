@@ -2,7 +2,7 @@
 title: UPS
 description: How a node with a battery behind it rides out a power cut, what the Dashboard shows, and when the node shuts itself down.
 sidebar:
-  order: 4
+  order: 3
 ---
 
 A UPS (uninterruptible power supply) keeps the node running from a battery when the power goes out. virgoOS watches it, shows its state on the [Dashboard](/management/dashboard/#status), and shuts the node down cleanly before the battery runs out. There is nothing to configure.

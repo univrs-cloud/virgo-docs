@@ -2,7 +2,7 @@
 title: Terminal
 description: A command line on the node, opened over any page with a keyboard shortcut.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 The terminal gives you a command line on the node, in a drawer that slides up over the page you are on.
