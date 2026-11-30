@@ -9,7 +9,7 @@ sidebar:
 
 ![The Shortcuts page](../../../../assets/management/shortcuts.png)
 
-For each shortcut, the list shows its icon, title, address and category. A shortcut through the node also shows the device address it forwards to and a switch to turn it on or off. Select an address to open it. Sort the list by title or category with the arrows in the column headers, and use **Search** to find a shortcut by its title, address or category.
+For each shortcut, the list shows its icon, title, address and category. A shortcut through the node also shows the device address it forwards to, a key when it has private access, and a switch to turn it on or off. The dot on its icon is green while it is on. Select an address to open it. Sort the list by title or category with the arrows in the column headers, and use **Search** to find a shortcut by its title, address or category.
 
 ## Adding a shortcut
 
