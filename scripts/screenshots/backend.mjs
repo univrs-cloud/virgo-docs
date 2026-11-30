@@ -225,6 +225,9 @@ const startBackend = async ({ uiDir, apiDir, appsDir }) => {
 		if (state.mailserver) {
 			socket.emit('app:mailserver', state.mailserver);
 		}
+		if (state.traefik) {
+			socket.emit('app:traefik', state.traefik);
+		}
 		socket.on('app:nextcloud:accounts:fetch', () => {
 			if (state.nextcloudAccounts) {
 				socket.emit('app:nextcloud', nextcloud);
@@ -233,6 +236,11 @@ const startBackend = async ({ uiDir, apiDir, appsDir }) => {
 		socket.on('app:mailserver:fetch', () => {
 			if (state.mailserver) {
 				socket.emit('app:mailserver', state.mailserver);
+			}
+		});
+		socket.on('app:traefik:fetch', () => {
+			if (state.traefik) {
+				socket.emit('app:traefik', state.traefik);
 			}
 		});
 		socket.on('docker:container:logs:connect', (containerId) => {

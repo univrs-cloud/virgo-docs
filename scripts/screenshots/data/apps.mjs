@@ -657,6 +657,15 @@ const mailserver = () => {
 	};
 };
 
+const traefik = () => {
+	return {
+		bans: [
+			{ ip: '203.0.113.45', scenarios: ['crowdsecurity/http-sensitive-files'], since: Date.UTC(2026, 5, 15, 10, 5), until: Date.UTC(2026, 5, 15, 14, 5) },
+			{ ip: '198.51.100.17', scenarios: ['crowdsecurity/http-probing', 'crowdsecurity/http-cve-probing'], since: Date.UTC(2026, 5, 15, 9, 40), until: Date.UTC(2026, 5, 15, 13, 40) }
+		]
+	};
+};
+
 const nextcloudAppUpdates = () => {
 	return [
 		{ id: 'calendar', version: '5.0.7', currentVersion: '5.0.6', changelog: '### Bug Fixes\n\n* **attachments:** share picked files by their real path\n* **editor:** keep the time zone when an event is moved\n* **l10n:** update translations' },
@@ -725,6 +734,7 @@ export {
 	nextcloudAccounts,
 	MAIL_APP,
 	mailserver,
+	traefik,
 	ROLLBACK_APP,
 	ROLLBACK_POINT,
 	rollbackSnapshots,

@@ -703,6 +703,19 @@ const pages = {
 		await capture.region(page, [`${SNAPSHOT_RESTORE}`], 'app-snapshots-restore-folder-new', PADDING);
 		await closePage(page);
 	},
+	traefik: async ({ browser, backend, capture, viewport }) => {
+		backend.setState({ ...appsNode(backend), traefik: apps.traefik() });
+		const page = await signedInPage(browser, backend, viewport, users.owner());
+		await controlClock(page, settings.WEATHER_CLOCK);
+		await open(page, backend.url, '/apps/traefik', '#apps .details .item');
+		await waitForImages(page, '#apps .details img');
+		await page.click('#apps .details [data-app-tab="traefik-blocked"]');
+		await page.waitForSelector('#apps .details [data-traefik-action="ban:remove"]', { visible: true });
+		await page.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'app-traefik-blocked');
+		await closePage(page);
+	},
 	mail: async ({ browser, backend, capture, viewport }) => {
 		const mailTab = (tab) => { return `#apps .details [data-app-tab="${tab}"]`; };
 		backend.setState({ ...appsNode(backend, { names: [...apps.CORE_APP_NAMES, apps.MAIL_APP] }), mailserver: apps.mailserver() });

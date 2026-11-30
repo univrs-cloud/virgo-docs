@@ -86,7 +86,7 @@ Some App center apps have settings that are safe to change after they are instal
 
 ## An app's details
 
-Select an app to open its details. **Services** shows the app's containers and **Recovery** its [restore points](/management/resources/apps/snapshots/#restore-points), each with how many there are. **Protection** says how its [snapshots](/management/resources/apps/snapshots/#snapshotting) are taken. [Nextcloud](/management/resources/apps/nextcloud/) also has **Apps** and **Accounts**, and [MailServer](/management/resources/apps/mailserver/) has **Domains**, **Accounts** and **Blocked IPs**. These extra tabs only appear while the app is running.
+Select an app to open its details. **Services** shows the app's containers and **Recovery** its [restore points](/management/resources/apps/snapshots/#restore-points), each with how many there are. **Protection** says how its [snapshots](/management/resources/apps/snapshots/#snapshotting) are taken. [Traefik](/management/resources/apps/traefik/) also has **Blocked IPs**, [Nextcloud](/management/resources/apps/nextcloud/) has **Apps** and **Accounts**, and [MailServer](/management/resources/apps/mailserver/) has **Domains**, **Accounts** and **Blocked IPs**. These extra tabs only appear while the app is running.
 
 ![Nextcloud's details](../../../../../assets/management/app-details.png)
 
