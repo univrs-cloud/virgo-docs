@@ -94,7 +94,7 @@ Each container is listed with its image, the folders it mounts, its network addr
 
 ### Logs
 
-Select **Logs** on a container to see its last 200 lines of output, followed by new lines as they come in.
+Select **Logs** on a container to see its last 200 lines of output, followed by new lines as they come in. Its top bar counts and filters the lines the same way as a [service's log](/management/system/services/#logs).
 
 ![A container's logs](../../../../../assets/management/app-logs.png)
 

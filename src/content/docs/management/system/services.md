@@ -64,6 +64,8 @@ Select a service to open its details: its state, activity, automatic startup and
 
 ## Logs
 
-The log starts with the last 200 lines and updates live, adding each new line to the view as the service writes it. If the connection drops, it says **Disconnected**; select **Connect** to pick up again.
+The log starts with the last 200 lines and updates live, adding each new line to the view as the service writes it. Scroll to the top to load the 200 lines before them, until you reach the start of the service's log. If the connection drops, it says **Disconnected**; select **Connect** to pick up again.
+
+Next to **Live**, the log shows how many lines are loaded, the time from the oldest to the newest, and how many lines a minute that makes. The icons on the right count the error, warning and info lines: select one to show only those lines, and select it again to show them all. An icon is grayed out while it has no lines.
 
 On a narrow screen the details and the log are two tabs: select **Logs** to see the log and **Overview** to go back.

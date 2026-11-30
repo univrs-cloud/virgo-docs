@@ -51,15 +51,15 @@ const services = () => {
 const LOG_UNIT = 'docker.service';
 
 const LOGS = [
-	'Jun 15 14:02:11 spica systemd[1]: Starting docker.service - Docker Application Container Engine...',
-	'Jun 15 14:02:11 spica dockerd[812]: time="2026-06-15T14:02:11.402Z" level=info msg="Starting up"',
-	'Jun 15 14:02:12 spica dockerd[812]: time="2026-06-15T14:02:12.118Z" level=info msg="Loading containers: start."',
-	'Jun 15 14:02:14 spica dockerd[812]: time="2026-06-15T14:02:14.530Z" level=info msg="Loading containers: done."',
-	'Jun 15 14:02:14 spica dockerd[812]: time="2026-06-15T14:02:14.611Z" level=info msg="Docker daemon" version=28.5.1',
-	'Jun 15 14:02:14 spica dockerd[812]: time="2026-06-15T14:02:14.642Z" level=info msg="API listen on /run/docker.sock"',
-	'Jun 15 14:02:14 spica systemd[1]: Started docker.service - Docker Application Container Engine.',
-	'Jun 15 14:17:40 spica dockerd[812]: time="2026-06-15T14:17:40.207Z" level=warn msg="Health check for container traefik took longer than expected"',
-	'Jun 15 14:28:03 spica dockerd[812]: time="2026-06-15T14:28:03.412Z" level=info msg="ignoring event" container=nextcloud topic=/tasks/delete'
+	'Jun 15 14:02:11.371905 spica systemd[1]: Starting docker.service - Docker Application Container Engine...',
+	'Jun 15 14:02:11.402118 spica dockerd[812]: time="2026-06-15T14:02:11.402Z" level=info msg="Starting up"',
+	'Jun 15 14:02:12.118904 spica dockerd[812]: time="2026-06-15T14:02:12.118Z" level=info msg="Loading containers: start."',
+	'Jun 15 14:02:14.530277 spica dockerd[812]: time="2026-06-15T14:02:14.530Z" level=info msg="Loading containers: done."',
+	'Jun 15 14:02:14.611583 spica dockerd[812]: time="2026-06-15T14:02:14.611Z" level=info msg="Docker daemon" version=28.5.1',
+	'Jun 15 14:02:14.642016 spica dockerd[812]: time="2026-06-15T14:02:14.642Z" level=info msg="API listen on /run/docker.sock"',
+	'Jun 15 14:02:14.702461 spica systemd[1]: Started docker.service - Docker Application Container Engine.',
+	'Jun 15 14:17:40.207739 spica dockerd[812]: time="2026-06-15T14:17:40.207Z" level=warn msg="Health check for container traefik took longer than expected"',
+	'Jun 15 14:28:03.412350 spica dockerd[812]: time="2026-06-15T14:28:03.412Z" level=info msg="ignoring event" container=nextcloud topic=/tasks/delete'
 ];
 
 export {
