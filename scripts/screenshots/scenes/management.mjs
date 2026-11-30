@@ -104,6 +104,8 @@ const UPS_BADGE = `${UPS_ROW} u-badge`;
 const UPS_FAULT = `${UPS_ROW} > div:first-child > span + span`;
 const PEER_LIST = '#peer .node-list';
 const PEER_EXTERNAL = '#peer-external';
+const BANS_CARD = '#bans';
+const BANS_LIST = '#bans-list';
 const EXTERNAL_ADDRESS = '10.8.0.2';
 const TOAST = 'u-notifier >>> .toast';
 const STATUS_BAND = ['#resources-monitor .resources-toolbar', '#resources-monitor > .card'];
@@ -806,11 +808,13 @@ const pages = {
 				weather: settings.weather(),
 				shortcutList: shortcuts.shortcuts(DOMAINS.univrs),
 				shareList: [...shares.folders(), ...shares.backupDisks(settings.WEATHER_CLOCK)],
+				now: settings.WEATHER_CLOCK,
+				hasBans: true,
 				peer
 			});
 		};
 
-		backend.setState(dashboardNode('adopted'));
+		backend.setState({ ...dashboardNode('adopted'), mailserver: apps.mailserver(), traefik: apps.traefik() });
 		const page = await signedInPage(browser, backend, viewport, users.owner(), { menuCollapsed: false });
 		await controlClock(page, settings.WEATHER_CLOCK);
 		await open(page, backend.url, '/', '#peer .node');
@@ -831,6 +835,11 @@ const pages = {
 		await closePage(dark);
 
 		await capture.region(page, STATUS_BAND, 'dashboard-status', TIGHT_PADDING);
+
+		await capture.region(page, [BANS_CARD], 'dashboard-security', TIGHT_PADDING);
+		await openModal(page, `${BANS_CARD} .card`, BANS_LIST);
+		await capture.region(page, [BANS_LIST], 'dashboard-blocked', PADDING);
+		await closeModal(page, BANS_LIST);
 
 		const cpuChart = await page.$eval(CPU_CHART, (element) => { return element.getBoundingClientRect().toJSON(); });
 		await page.mouse.move(cpuChart.left + (cpuChart.width * STATUS_HOVER.x), cpuChart.top + (cpuChart.height * STATUS_HOVER.y));

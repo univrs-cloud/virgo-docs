@@ -9,7 +9,7 @@ The **Dashboard** is the first page after signing in. It shows how the node is d
 
 ![The Dashboard](../../../assets/management/dashboard.png)
 
-## Status
+## Stats
 
 The top of the **Dashboard** shows the node's resources as they change, in one row of columns. Above them, **Uptime** shows how long the node has been running since it last started.
 
@@ -63,6 +63,16 @@ Hover over any of the charts to see the time and every reading at that moment. A
 ![Hovering over the CPU chart](../../../assets/management/dashboard-status-hover.png)
 
 Each point on a chart is the average reading over a few seconds. Seconds the node did not record, such as while it restarted, show as 0.
+
+## Security
+
+Under the stats, the **Security** card shows how many IPs the node is blocking right now, and how many of them each service blocked: [Traefik](/management/resources/apps/traefik/), [MailServer](/management/resources/apps/mailserver/) when it is installed, and SSH. Select it to see them all in one list.
+
+![The Security card](../../../assets/management/dashboard-security.png)
+
+![The blocked IPs](../../../assets/management/dashboard-blocked.png)
+
+Each IP shows which service blocked it and why, when the block started, and when it ends. Select **Unblock** to lift a block right away.
 
 ## Nodes
 

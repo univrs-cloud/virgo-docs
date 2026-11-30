@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-A UPS (uninterruptible power supply) keeps the node running from a battery when the power goes out. virgoOS watches it, shows its state on the [Dashboard](/management/dashboard/#status), and shuts the node down cleanly before the battery runs out. There is nothing to configure.
+A UPS (uninterruptible power supply) keeps the node running from a battery when the power goes out. virgoOS watches it, shows its state on the [Dashboard](/management/dashboard/#stats), and shuts the node down cleanly before the battery runs out. There is nothing to configure.
 
 ## Which UPS the node uses
 
@@ -16,7 +16,7 @@ A USB UPS only helps when the node's power cable is plugged into one of its batt
 
 ## On the Dashboard
 
-The **UPS** column of the [status](/management/dashboard/#status) shows how charged the battery is, and at its top, where the node's power comes from.
+The **UPS** column of the [stats](/management/dashboard/#stats) shows how charged the battery is, and at its top, where the node's power comes from.
 
 ![The UPS on grid power](../../../assets/management/ups-grid.png)
 
