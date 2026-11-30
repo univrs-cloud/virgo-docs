@@ -9,7 +9,7 @@ sidebar:
 
 ![The Shortcuts page](../../../../assets/management/shortcuts.png)
 
-For each shortcut, the list shows its icon, title, address and category. Select an address to open it. Sort the list by title or category with the arrows in the column headers, and use **Search** to find a shortcut by its title, address or category.
+For each shortcut, the list shows its icon, title, address and category. A shortcut through the node also shows the device address it forwards to and a switch to turn it on or off. Select an address to open it. Sort the list by title or category with the arrows in the column headers, and use **Search** to find a shortcut by its title, address or category.
 
 ## Adding a shortcut
 
@@ -37,6 +37,10 @@ Select **Use proxy** to open a device on your local network at an address under 
 The new address gets a certificate like the node's apps, so browsers trust it even when the device only has a self-signed one.
 
 As with the apps, private access applies from outside your local network. On your local network and over the VPN, the address opens without signing in. See [Authentication](/management/authentication/#on-your-local-network-and-over-the-vpn).
+
+## Turning a shortcut through the node off
+
+Use the switch in the **Status** column to turn off a shortcut through the node without deleting it. Its address stops working until you turn it back on, and on the **Dashboard** it is greyed out and cannot be opened. It keeps everything you entered, and you can still edit it while it is off.
 
 ## Editing or deleting a shortcut
 
