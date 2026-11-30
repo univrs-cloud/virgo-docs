@@ -15,7 +15,7 @@ On the node itself, the terminal is there for administrators whose account has s
 
 ## Opening and hiding it
 
-Press **Ctrl+`** to open the terminal. Press it again to hide it, and once more to bring it back. This works on Mac too, with **Ctrl**, not **⌘**.
+Press **Ctrl+`** to open the terminal. It opens from any page once you are signed in, except while the node is updating. Press it again to hide it, and once more to bring it back. This works on Mac too, with **Ctrl**, not **⌘**.
 
 ![The terminal over the Dashboard](../../../assets/management/terminal.png)
 
