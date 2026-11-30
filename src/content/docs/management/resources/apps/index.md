@@ -10,7 +10,7 @@ sidebar:
 
 ![The Apps page](../../../../../assets/management/apps.png)
 
-For each app, the list shows its name and addresses, how much CPU, RAM and network it uses, how much space its data and its snapshots take up, and its state: how many of its containers are running, green when all of them are, yellow when only some are, and red when none are. The icon next to the snapshots figure says whether the app's [snapshots](/management/resources/apps/snapshots/#snapshotting) are enabled, paused or disabled. Select an address to open the app. Sort the list by name or by any of the figures with the arrows in the column headers, and use **Search** to find an app by its name or address.
+For each app, the list shows its name and addresses, how much CPU, RAM and network it uses, how much space its data and its snapshots take up, and its state: how many of its containers are running, green when all of them are, yellow when only some are, and red when none are. The icon next to the snapshots figure says whether the app's [snapshots](/management/resources/apps/snapshots/#snapshotting) are enabled, paused or disabled. A key before an address means it has private access: only users signed in to the node can open it. Select an address to open the app. Sort the list by name or by any of the figures with the arrows in the column headers, and use **Search** to find an app by its name or address.
 
 Narrow the list down with the filter button next to **Search**: **Status** for whether the app is running, partly running or stopped, **Updates** for whether an update is available, **Snapshots** for whether its snapshots are enabled, paused or disabled, and **Category**. A choice in use turns blue and the button counts the filters in use. **Reset filters** removes them all.
 
@@ -90,7 +90,7 @@ Select an app to open its details. **Services** shows the app's containers and *
 
 ![Nextcloud's details](../../../../../assets/management/app-details.png)
 
-Each container is listed with its image, the folders it mounts, its network addresses and ports, and how much CPU, RAM and network it uses. The dot on its icon is green while it runs, and its name shows how long it has been up since it last started. Hover over a badge for more, such as where each folder is mounted from. Each container can be started, restarted, stopped or killed on its own, with the buttons at the end of its row.
+Each container is listed with its image, the folders it mounts, its network addresses and ports, its web addresses with where each one forwards to inside the node, and how much CPU, RAM and network it uses. A key on a web address means it has private access. The dot on its icon is green while it runs, and its name shows how long it has been up since it last started. Hover over a badge for more, such as where each folder is mounted from. Each container can be started, restarted, stopped or killed on its own, with the buttons at the end of its row.
 
 ### Logs
 
