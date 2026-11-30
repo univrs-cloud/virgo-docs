@@ -251,7 +251,15 @@ const serviceHasRoute = (service) => {
 };
 
 const middlewaresOf = (service) => {
-	const label = labelsOf(service).find((entry) => { return entry.startsWith('traefik.http.routers.') && entry.includes('.middlewares='); });
+	const labels = labelsOf(service);
+	const rule = labels.find((entry) => { return entry.startsWith('traefik.http.routers.') && entry.includes('.rule=Host('); });
+	const router = (rule ? rule.slice(0, rule.indexOf('.rule=')) : null);
+	const label = (router ? labels.find((entry) => { return entry.startsWith(`${router}.middlewares=`); }) : null);
+	return (label ? label.slice(label.indexOf('=') + 1) : null);
+};
+
+const servicePortOf = (service) => {
+	const label = labelsOf(service).find((entry) => { return entry.startsWith('traefik.http.services.') && entry.includes('.loadbalancer.server.port='); });
 	return (label ? label.slice(label.indexOf('=') + 1) : null);
 };
 
@@ -322,7 +330,8 @@ const installed = ({ appsDir, parseYaml, fqdn, domainName, names = CORE_APP_NAME
 					...((host && serviceName === routed) ? {
 						[routerLabel(name.replace(/[^a-z0-9]/gi, ''), 'Rule')]: `Host(\`${host}\`)`,
 						[routerLabel(name.replace(/[^a-z0-9]/gi, ''), 'Entrypoints')]: 'https',
-						...(middlewaresOf(service) ? { [routerLabel(name.replace(/[^a-z0-9]/gi, ''), 'Middlewares')]: middlewaresOf(service) } : {})
+						...(middlewaresOf(service) ? { [routerLabel(name.replace(/[^a-z0-9]/gi, ''), 'Middlewares')]: middlewaresOf(service) } : {}),
+						...(servicePortOf(service) ? { [`traefikHttpServices${routerLabel(name.replace(/[^a-z0-9]/gi, ''), '').slice('traefikHttpRouters'.length)}LoadbalancerServerPort`]: servicePortOf(service) } : {})
 					} : {})
 				},
 				mounts: mountsOf(service),
