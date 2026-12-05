@@ -27,7 +27,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"puppeteer-core": "^25.19.0",
+		"puppeteer-core": "^26.0.0",
 		"typescript": "^6.0.3"
 	},
 	"allowScripts": {
