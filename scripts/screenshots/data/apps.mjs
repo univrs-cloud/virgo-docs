@@ -660,7 +660,7 @@ const mailserver = () => {
 const traefik = () => {
 	return {
 		bans: [
-			{ ip: '203.0.113.45', scenarios: ['crowdsecurity/http-sensitive-files'], since: Date.UTC(2026, 5, 15, 10, 5), until: Date.UTC(2026, 5, 15, 14, 5) },
+			{ ip: '203.0.113.77', scenarios: ['crowdsecurity/http-sensitive-files'], since: Date.UTC(2026, 5, 15, 10, 5), until: Date.UTC(2026, 5, 15, 14, 5) },
 			{ ip: '198.51.100.17', scenarios: ['crowdsecurity/http-probing', 'crowdsecurity/http-cve-probing'], since: Date.UTC(2026, 5, 15, 9, 40), until: Date.UTC(2026, 5, 15, 13, 40) }
 		]
 	};

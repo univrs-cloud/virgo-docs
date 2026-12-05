@@ -74,6 +74,12 @@ The **Backups** tab lists each Mac that backs up to the backup disk, with how ma
 
 ![The Macs backing up to a backup disk](../../../../assets/management/backup-disk-backups.png)
 
+**Protection** says whether the node takes snapshots of the backup disk and which [snapshot rule](/management/resources/snapshot-rules/) it follows, and works like a [folder's](/management/resources/folders/snapshots/#snapshotting). **Recovery** lists its restore points, with how many it has.
+
+## Rolling back a backup disk
+
+Open the backup disk's **Recovery** tab and select **Roll back** next to a restore point. Tick **I understand this permanently erases data and this cannot be undone**, then select **Roll back** again. Its backups are put back as they were at that moment. Everything backed up to it since then is permanently lost, together with the snapshots taken since.
+
 ## Capacity and history
 
 Time Machine sees the capacity as the size of the backup disk. It keeps hourly backups for the past 24 hours, daily backups for the past month and weekly backups for all previous months. When the backup disk is full, it deletes the oldest backups to make room.

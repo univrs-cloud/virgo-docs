@@ -20,7 +20,7 @@ Narrow the list down with the filter button next to **Search**: **Status** for w
 
 Select **App center**. **Explore** lists the apps you can install, and **Installed** the ones already on the node.
 
-Some apps run on each node, the rest serve the whole cluster. In a cluster, apps that serve the whole cluster are installed on the node that holds the virtual IP; on any other node their **Install** button is disabled, and hovering it says why.
+Some apps run on each node, the rest serve the whole cluster. In a cluster, apps are installed from the node that holds the virtual IP; on any other node the **App center** has no **Install** buttons.
 
 ![The App center](../../../../../assets/management/app-center.png)
 

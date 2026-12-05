@@ -14,6 +14,10 @@ Users without the administrator role see only the **Dashboard** and their own [p
 
 Every other page in the menu is for [administrators](/management/system/users/#roles) only.
 
+## In a cluster
+
+What the whole cluster shares, such as its users, folders and the apps that serve the whole cluster, is managed on the node that holds the [virtual IP](/management/system/network/#interface). The other nodes show it, but adding, changing and restoring it is left to that node. Your own account is the exception: you can edit it on any node. Shortcuts follow their address: see [Shortcuts in a cluster](/management/resources/shortcuts/#in-a-cluster).
+
 ## The menu
 
 The menu on the left lists every page you can open. On a computer screen, select the button at its bottom, above your name, to collapse it and leave more room for the page.

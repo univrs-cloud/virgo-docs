@@ -60,3 +60,7 @@ The **Dashboard** shows shortcuts together with the apps, grouped by category.
 ![Shortcuts on the Dashboard](../../../../assets/management/shortcuts-dashboard.png)
 
 To change their order, see [Rearranging cards](/management/dashboard/#rearranging-cards).
+
+## In a cluster
+
+A shortcut whose address is under a node's own name, for example `https://proxmox.porrima.virgo.univrs.cloud`, belongs to that node, and only that node can edit it or turn it off. Every other shortcut belongs to the whole cluster: add and change it on the node that holds the virtual IP, which passes it on to the other nodes. On any other node, a new shortcut's address has to be under that node's own name.

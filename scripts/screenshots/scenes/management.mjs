@@ -204,7 +204,7 @@ const appsPage = async (browser, backend, viewport) => {
 };
 
 const openAppCenter = async (page) => {
-	await openModal(page, '#apps a[href="#app-center"]', '#app-center');
+	await openModal(page, '#apps [data-bs-target="#app-center"]', '#app-center');
 	await page.waitForSelector(APP_CENTER_READY, { visible: true });
 	await waitForImages(page, '#app-center #app-center-explore img');
 };
@@ -289,7 +289,7 @@ const waitForImages = async (page, selector) => {
 const openShortcutCreate = async (browser, backend, viewport) => {
 	const page = await signedInPage(browser, backend, viewport, users.owner());
 	await open(page, backend.url, '/shortcuts', SHORTCUTS_PAGE);
-	await openModal(page, '#shortcuts a[href="#shortcut-create"]', '#shortcut-create');
+	await openModal(page, '#shortcuts [data-bs-target="#shortcut-create"]', '#shortcut-create');
 	return page;
 };
 
@@ -552,7 +552,7 @@ const pages = {
 		const config = apps.customAppConfig(DOMAINS.univrs);
 		backend.setState(customAppNode(backend, { isInstalled: false }));
 		const page = await appsPage(browser, backend, viewport);
-		await openModal(page, '#apps a[href="#app-custom-create"]', CUSTOM_APP_FORM);
+		await openModal(page, '#apps [data-bs-target="#app-custom-create"]', CUSTOM_APP_FORM);
 		await setValue(page, `${CUSTOM_APP_FORM} .app-name`, config.name);
 		await page.$eval(`${CUSTOM_APP_FORM} .shortcut-icon-img`, (image, source) => { image.src = source; }, CUSTOM_APP_ICON);
 		await waitForImages(page, `${CUSTOM_APP_FORM} .shortcut-icon-img`);
@@ -838,6 +838,8 @@ const pages = {
 
 		await capture.region(page, [BANS_CARD], 'dashboard-security', TIGHT_PADDING);
 		await openModal(page, `${BANS_CARD} .card`, BANS_LIST);
+		await page.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
 		await capture.region(page, [BANS_LIST], 'dashboard-blocked', PADDING);
 		await closeModal(page, BANS_LIST);
 
@@ -892,6 +894,7 @@ const pages = {
 		}
 		await collapseMenu(page);
 
+		await page.$eval(REORDER_GROUP, (element) => { element.scrollIntoView({ block: 'center' }); });
 		await page.click(`${REORDER_GROUP} .order`);
 		await page.waitForSelector(`${REORDER_GROUP}.dragging`, { visible: true });
 		await page.mouse.move(0, 0);
@@ -1196,7 +1199,7 @@ const pages = {
 		for (const [folder, name] of [[shares.NEW_FOLDER, 'folder-create'], [shares.EXISTING_PATH_FOLDER, 'folder-create-existing']]) {
 			const creating = await signedInPage(browser, backend, viewport, users.owner());
 			await open(creating, backend.url, '/folders', FOLDERS_PAGE);
-			await openModal(creating, '#folders a[href="#folder-create"]', '#folder-create');
+			await openModal(creating, '#folders [data-bs-target="#folder-create"]', '#folder-create');
 			await creating.waitForSelector(FOLDER_CREATE_READY, { visible: true });
 			await fillFolder(creating, folder);
 			await capture.region(creating, ['#folder-create'], name, PADDING);
@@ -1248,7 +1251,7 @@ const pages = {
 
 		const creating = await signedInPage(browser, backend, viewport, users.owner());
 		await open(creating, backend.url, '/time-capsule', TIME_CAPSULE_PAGE);
-		await openModal(creating, '#time-capsule a[href="#backup-disk-create"]', '#backup-disk-create');
+		await openModal(creating, '#time-capsule [data-bs-target="#backup-disk-create"]', '#backup-disk-create');
 		await setValue(creating, '#backup-disk-create .comment', shares.NEW_BACKUP_DISK.comment);
 		await setValue(creating, '#backup-disk-create .valid-users', shares.NEW_BACKUP_DISK.user);
 		await setValue(creating, '#backup-disk-create .refquota', shares.NEW_BACKUP_DISK.capacity);
@@ -1276,7 +1279,7 @@ const pages = {
 		await capture.region(page, ['#users .search', '#users table', '#users .menu.show'], 'users-menu', PADDING);
 		await page.keyboard.press('Escape');
 
-		await openModal(page, '#users a[href="#user-create"]', '#user-create');
+		await openModal(page, '#users [data-bs-target="#user-create"]', '#user-create');
 		await setValue(page, '#user-create .fullname', users.NEW_USER.fullname);
 		await setValue(page, '#user-create .email', users.NEW_USER.email);
 		await setValue(page, '#user-create .username', users.NEW_USER.username);

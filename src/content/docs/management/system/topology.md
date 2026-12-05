@@ -56,7 +56,7 @@ The dot in front of an app's name shows whether it is running: green when all of
 
 ## Traffic
 
-Turn on **Traffic** in the top left corner to see how much data flows right now. Each line becomes a band that grows wider with the traffic passing through it, and dots move along it: blue dots for data coming in, travelling down to the app, and purple dots for data going out, travelling back up. A line carries everything that flows to the parts below it, so the busiest paths stand out.
+Turn on **Traffic**, at the top right of the page, to see how much data flows right now. Each line becomes a band that grows wider with the traffic passing through it, and dots move along it: blue dots for data coming in, travelling down to the app, and purple dots for data going out, travelling back up. A line carries everything that flows to the parts below it, so the busiest paths stand out.
 
 The node, each app, each connected computer, **Sharing** and each folder and backup disk show their current speeds under their name: received and sent per second. The node's figures come from its network card and include everything it sends and receives, not only the apps.
 
@@ -72,5 +72,5 @@ While traffic is shown, the map leaves out what has no traffic of its own to sho
 
 - Drag the map to move it.
 - Scroll, or pinch on a touch screen, to zoom in and out.
-- Use the buttons in the top right corner to zoom out, fit the whole map in view, or zoom in.
+- Use the buttons next to **Traffic** to fit the whole map in view, zoom out or zoom in.
 - Select **−** or **+** under a part of the map to fold or unfold what hangs under it.
