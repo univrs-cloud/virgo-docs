@@ -4,8 +4,8 @@ const NEW_PASSWORD = 'p4Xs9Dm2Gh7Kc3Rw';
 const FACTORY_OWNER = { uid: 1000, username: 'voyager' };
 
 const USERS = [
-	{ uid: 1000, username: 'voyager', fullname: 'Administrator', email: 'voyager@univrs.cloud', shell: '/bin/bash', isOwner: true, isDisabled: false, groups: [{ groupname: 'voyager' }, 'admins'] },
-	{ uid: 1001, username: 'olivia', fullname: 'Olivia Bennett', email: 'olivia@example.com', shell: '/usr/sbin/nologin', isOwner: false, isDisabled: false, groups: [{ groupname: 'olivia' }, 'admins'] },
+	{ uid: 1000, username: 'voyager', fullname: 'Administrator', email: 'voyager@univrs.cloud', shell: '/bin/bash', isOwner: true, isDisabled: false, groups: [{ groupname: 'voyager' }, 'admins', 'two-factor'] },
+	{ uid: 1001, username: 'olivia', fullname: 'Olivia Bennett', email: 'olivia@example.com', shell: '/usr/sbin/nologin', isOwner: false, isDisabled: false, groups: [{ groupname: 'olivia' }, 'admins', 'two-factor'] },
 	{ uid: 1002, username: 'james', fullname: 'James Carter', email: 'james@example.com', shell: '/usr/sbin/nologin', isOwner: false, isDisabled: false, groups: [{ groupname: 'james' }, 'users'] },
 	{ uid: 1003, username: 'lucas', fullname: 'Lucas Meyer', email: 'lucas@example.com', shell: '/usr/sbin/nologin', isOwner: false, isDisabled: true, groups: [{ groupname: 'lucas' }, 'users'] }
 ];
@@ -43,6 +43,23 @@ const sessions = () => {
 	});
 };
 
+const TWO_FACTOR_SECRET = 'KZXW6YTBMVZHGIDVNZUXM4TTEBRWY33V';
+const TWO_FACTOR_CODE = '482913';
+const RECOVERY_CODES = ['7f3a9-c21d4', '0b8e6-5a7f2', 'd94c1-3e08b', '62af7-b1c95', 'e5d20-8f4a6', '1c7b3-9d5e0', 'a08f4-6c2b7', '3e9d5-07af1', 'b6c18-4e2d9', '95a7e-d3f60'];
+const TWO_FACTOR = {
+	voyager: { remaining: 8, generatedAgo: 41 * DAY_MS },
+	olivia: { remaining: 10, generatedAgo: 12 * DAY_MS }
+};
+
+const twoFactor = (username) => {
+	const entry = TWO_FACTOR[username];
+	if (!entry) {
+		return null;
+	}
+
+	return { remaining: entry.remaining, total: RECOVERY_CODES.length, generatedAt: new Date(Date.now() - entry.generatedAgo).toISOString() };
+};
+
 const NEW_USER = { fullname: 'Emma Collins', email: 'emma@example.com', username: 'emma', password: 'k8Wq3Zr6Tn1Vb5Ly' };
 
 const owner = () => {
@@ -68,11 +85,15 @@ export {
 	OWNER_PASSWORD,
 	NEW_PASSWORD,
 	FACTORY_OWNER,
+	TWO_FACTOR_SECRET,
+	TWO_FACTOR_CODE,
+	RECOVERY_CODES,
 	USERS,
 	NEW_USER,
 	owner,
 	otherAdministrator,
 	regularUser,
 	sessions,
+	twoFactor,
 	accountCookie
 };

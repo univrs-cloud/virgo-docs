@@ -72,7 +72,7 @@ Under the stats, the **Security** card shows how many IPs the node is blocking r
 
 ![The blocked IPs](../../../assets/management/dashboard-blocked.png)
 
-Each IP is listed once, with every service that blocked it, why, when the block started and when it ends. When more than one service is blocking IPs, select a service at the top to see only the IPs it blocked. Select **Unblock** to lift every block on that IP right away.
+Each IP is listed once, with every service that blocked it, why, when the block started and when it ends. When more than one service is blocking IPs, select a service at the top to see only the IPs it blocked. Select **Unblock** to lift every block on that IP right away. An IP blocked by Traefik also shows its [attack details](/management/resources/apps/traefik/#blocked-ips).
 
 ## Nodes
 
@@ -184,7 +184,7 @@ Drag and drop the cards into the order you want.
 
 ![Dragging a card into place](../../../assets/management/dashboard-reorder-drag.png)
 
-Select the check mark to save the order. It applies to everyone who opens the **Dashboard**.
+Select the check mark to save the order. It applies to everyone who opens the **Dashboard** on this node. Each node in a cluster keeps its own order.
 
 ## Folders and backup disks
 

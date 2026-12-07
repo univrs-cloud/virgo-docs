@@ -58,6 +58,17 @@ const serveFile = (root, iconsDir, request, response) => {
 	fs.createReadStream(file).pipe(response);
 };
 
+const SESSION_ROUTES = {
+	'/session': { isCodeRequired: true },
+	'/session/code': {}
+};
+
+const twoFactorSetup = (state, viewer) => {
+	const { secret, issuer } = state.twoFactorSetup ?? {};
+	const label = encodeURIComponent(`${issuer}:${viewer?.user}`);
+	return { status: 'succeeded', secret, otpauthUrl: `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent(issuer)}` };
+};
+
 const viewerOf = (socket) => {
 	const value = /(?:^|;\s*)account_[^=]+=([^;]+)/.exec(socket.handshake.headers.cookie || '')?.[1];
 	try {
@@ -87,7 +98,16 @@ const startBackend = async ({ uiDir, apiDir, appsDir }) => {
 
 	const state = {};
 	const iconsDir = path.join(appsDir, 'images');
-	const server = http.createServer((request, response) => { serveFile(root, iconsDir, request, response); });
+	const server = http.createServer((request, response) => {
+		if (request.method === 'POST' && SESSION_ROUTES[new URL(request.url, 'http://localhost').pathname]) {
+			request.resume();
+			response.writeHead(200, { 'Content-Type': 'application/json' });
+			response.end(JSON.stringify(SESSION_ROUTES[new URL(request.url, 'http://localhost').pathname]));
+			return;
+		}
+
+		serveFile(root, iconsDir, request, response);
+	});
 	const io = new Server(server, { path: '/api', serveClient: false });
 
 	io.of('/runtime').on('connection', (socket) => {
@@ -169,6 +189,19 @@ const startBackend = async ({ uiDir, apiDir, appsDir }) => {
 		socket.emit('user:sessions', sessionsFor(state.sessions, viewerOf(socket)));
 		socket.on('user:sessions:list', (_data, acknowledge) => {
 			acknowledge?.({ status: 'succeeded' });
+		});
+		socket.emit('user:two-factor', state.twoFactor?.[viewerOf(socket)?.user] ?? null);
+		socket.on('user:two-factor:begin', (_data, acknowledge) => {
+			acknowledge?.(twoFactorSetup(state, viewerOf(socket)));
+		});
+		socket.on('user:two-factor:change', (_data, acknowledge) => {
+			acknowledge?.(twoFactorSetup(state, viewerOf(socket)));
+		});
+		socket.on('user:two-factor:confirm', (_data, acknowledge) => {
+			acknowledge?.({ status: 'succeeded', recoveryCodes: state.twoFactorSetup?.recoveryCodes ?? [] });
+		});
+		socket.on('user:two-factor:recovery-codes', (_data, acknowledge) => {
+			acknowledge?.({ status: 'succeeded', recoveryCodes: state.twoFactorSetup?.recoveryCodes ?? [] });
 		});
 	});
 

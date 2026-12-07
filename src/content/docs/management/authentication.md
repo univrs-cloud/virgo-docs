@@ -1,6 +1,6 @@
 ---
 title: Authentication
-description: Signing in to the node, what is gated by an account, and signing out.
+description: Signing in to the node, the two-factor code, what is gated by an account, and signing out.
 sidebar:
   order: 1
 ---
@@ -14,6 +14,18 @@ Open the node at its name, for example `https://spica.virgo.univrs.cloud`, and s
 Signing in only works through the node's name, not through its IP address.
 
 Select **Remember me** to stay signed in on this browser for 7 days.
+
+## Two-factor authentication
+
+When you have [two-factor authentication](/management/system/users/profile/#two-factor-authentication) on, signing in from outside your network asks for a 6-digit code after your password. Open your authenticator app and enter the code it shows.
+
+![Entering the 6-digit code](../../../assets/management/login-code.png)
+
+If you do not have your authenticator app, select **Use a recovery code** and enter one of your recovery codes. Each recovery code works once.
+
+Select **Sign out** to stop here and go back to signing in.
+
+On your local network and over the VPN, the code is not asked for.
 
 ## On your local network and over the VPN
 
@@ -31,7 +43,7 @@ From outside your network, not all apps are gated. Some are gated by a node acco
 
 ## Failed attempts
 
-After 3 failed sign-in attempts within 10 minutes, signing in from that address is blocked for 12 hours.
+After 3 failed sign-in attempts within 10 minutes, signing in from that address is blocked for 12 hours. A wrong 6-digit code counts as a failed attempt too.
 
 ## Signing out
 

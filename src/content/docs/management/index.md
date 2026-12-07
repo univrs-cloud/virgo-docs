@@ -43,7 +43,7 @@ The choice is remembered in this browser. A node opened [through your fleet](/ma
 
 ## Topics
 
-- [Authentication](/management/authentication/): signing in and out, and what is gated by an account.
+- [Authentication](/management/authentication/): signing in and out, the two-factor code, and what is gated by an account.
 - [Dashboard](/management/dashboard/): the node's status, its nodes, apps, shortcuts, folders and backup disks at a glance.
 - [Terminal](/management/terminal/): a command line on the node, opened over any page with a keyboard shortcut.
 - [UPS](/management/ups/): what the node does during a power cut, and when it shuts itself down.
@@ -64,7 +64,7 @@ The choice is remembered in this browser. A node opened [through your fleet](/ma
     - [Expanding the pool](/management/system/storage/expand/): growing the pool onto drives that are not part of it yet.
     - [Replacing a drive](/management/system/storage/drive-replace/): swapping a failed, failing or healthy drive for a new one.
   - [Users](/management/system/users/): the people who can sign in and their roles.
-    - [Your profile](/management/system/users/profile/): your own name, email address and password.
+    - [Your profile](/management/system/users/profile/): your own name, email address, password, two-factor authentication and sessions.
   - [Services](/management/system/services/): the system services on the node, their logs, and starting or stopping them.
   - [Network](/management/system/network/): the node's name, its network interface, trusted proxies and firewall.
 - Node

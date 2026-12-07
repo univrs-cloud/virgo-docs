@@ -20,7 +20,7 @@ Only the owner can give a user the administrator role.
 
 ## Managing users
 
-**Users** lists everyone who can sign in to the node. The owner is marked with a crown, and your own account with **YOU**.
+**Users** lists everyone who can sign in to the node. The owner is marked with a crown, users with two-factor authentication on with **2FA**, and your own account with **YOU**.
 
 ![The users list](../../../../../assets/management/users.png)
 
@@ -30,7 +30,7 @@ Open a user's menu to manage them:
 
 - **Edit:** change the user's name and email address. The owner can also change their role. In a user's details, Edit is the pencil next to the menu.
 - **Change password:** set a new password for the user.
-- **Lock:** stop the user from signing in and from reaching folders and backup disks, without deleting them. **Unlock** gives them access again.
+- **Lock:** stop the user from signing in and from reaching folders and backup disks, without deleting them. A locked user has a red dot on their initials instead of a green one. **Unlock** gives them access again.
 - **Delete:** remove the user.
 
 Your own account has no menu here; its details link to your [profile](/management/system/users/profile/) instead.

@@ -55,7 +55,8 @@ const signedInPage = async (browser, backend, viewport, user, options) => {
 	return page;
 };
 
-const PROFILE_SESSIONS = '#profile .container-fluid > .row > .col:nth-child(3)';
+const PROFILE_TWO_FACTOR = '#profile .container-fluid > .row > .col:nth-child(3)';
+const PROFILE_SESSIONS = '#profile .container-fluid > .row > .col:nth-child(4)';
 const SETTINGS_PAGE = '#settings .container-fluid:not(.d-none)';
 const CARD_PADDING = { top: PADDING, right: PADDING, bottom: PADDING, left: 8 };
 const FLEET_CARD = '#settings .row > .col-12:nth-child(1) .card';
@@ -408,6 +409,11 @@ const pages = {
 		await setValue(page, 'main .password', users.OWNER_PASSWORD);
 		await capture.viewport(page, 'login');
 
+		await page.click('#login-password [type="submit"]');
+		await page.waitForSelector('#login-code:not(.d-none) .code', { visible: true });
+		await sleep(SETTLE_MS);
+		await setValue(page, '#login-code .code', users.TWO_FACTOR_CODE);
+		await capture.viewport(page, 'login-code');
 		await closePage(page);
 
 		const dashboard = await newPage(browser, { ...viewport, height: DASHBOARD_HEIGHT });
@@ -706,7 +712,7 @@ const pages = {
 		await closePage(page);
 	},
 	traefik: async ({ browser, backend, capture, viewport }) => {
-		backend.setState({ ...appsNode(backend), traefik: apps.traefik() });
+		backend.setState({ ...appsNode(backend), traefik: apps.traefik(fqdn('univrs')) });
 		const page = await signedInPage(browser, backend, viewport, users.owner());
 		await controlClock(page, settings.WEATHER_CLOCK);
 		await open(page, backend.url, '/apps/traefik', '#apps .details .item');
@@ -716,6 +722,12 @@ const pages = {
 		await page.mouse.move(0, 0);
 		await sleep(SETTLE_MS);
 		await capture.viewport(page, 'app-traefik-blocked');
+
+		await page.click('#apps .details [data-app-tab="traefik-certificates"]');
+		await page.waitForSelector('#apps .details [data-traefik-action="certificates:remove"]', { visible: true });
+		await page.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'app-traefik-certificates');
 		await closePage(page);
 	},
 	mail: async ({ browser, backend, capture, viewport }) => {
@@ -814,7 +826,7 @@ const pages = {
 			});
 		};
 
-		backend.setState({ ...dashboardNode('adopted'), mailserver: apps.mailserver(), traefik: apps.traefik() });
+		backend.setState({ ...dashboardNode('adopted'), mailserver: apps.mailserver(), traefik: apps.traefik(fqdn('univrs')) });
 		const page = await signedInPage(browser, backend, viewport, users.owner(), { menuCollapsed: false });
 		await controlClock(page, settings.WEATHER_CLOCK);
 		await open(page, backend.url, '/', '#peer .node');
@@ -1293,6 +1305,7 @@ const pages = {
 		const page = await signedInPage(browser, backend, viewport, users.owner());
 		await open(page, backend.url, '/users/profile', '#profile .container-fluid:not(.d-none)');
 		await capture.viewport(page, 'profile');
+		await capture.region(page, [PROFILE_TWO_FACTOR], 'profile-two-factor', { ...CARD_PADDING, left: 0 });
 		await capture.region(page, [PROFILE_SESSIONS], 'profile-sessions', { ...CARD_PADDING, left: 0 });
 
 		await openModal(page, '#profile a[href="#profile-edit"]', '#profile-edit');
@@ -1309,6 +1322,17 @@ const pages = {
 		const regular = await signedInPage(browser, backend, viewport, users.regularUser());
 		await open(regular, backend.url, '/users/profile', '#profile .container-fluid:not(.d-none)');
 		await capture.viewport(regular, 'profile-user');
+
+		await regular.click('#profile .two-factor-switch >>> input');
+		await regular.waitForSelector('#profile-two-factor[open]:not(.hiding) .qr[src]', { visible: true });
+		await sleep(SETTLE_MS);
+		await setValue(regular, '#profile-two-factor .code', users.TWO_FACTOR_CODE);
+		await capture.region(regular, ['#profile-two-factor'], 'profile-two-factor-setup', PADDING);
+
+		await regular.click('#profile-two-factor .dialog-footer.scan-step [type="submit"]');
+		await regular.waitForSelector('#profile-two-factor .dialog-body.codes-step:not(.d-none)', { visible: true });
+		await sleep(SETTLE_MS);
+		await capture.region(regular, ['#profile-two-factor'], 'profile-recovery-codes', PADDING);
 		await closePage(regular);
 	},
 	settings: async ({ browser, backend, capture, viewport }) => {

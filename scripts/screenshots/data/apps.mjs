@@ -657,12 +657,48 @@ const mailserver = () => {
 	};
 };
 
-const traefik = () => {
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const traefik = (fqdn, now = settings.WEATHER_CLOCK) => {
+	const clusterDomain = fqdn.split('.').slice(1).join('.');
 	return {
 		bans: [
-			{ ip: '203.0.113.77', scenarios: ['crowdsecurity/http-sensitive-files'], since: Date.UTC(2026, 5, 15, 10, 5), until: Date.UTC(2026, 5, 15, 14, 5) },
-			{ ip: '198.51.100.17', scenarios: ['crowdsecurity/http-probing', 'crowdsecurity/http-cve-probing'], since: Date.UTC(2026, 5, 15, 9, 40), until: Date.UTC(2026, 5, 15, 13, 40) }
-		]
+			{
+				ip: '203.0.113.77',
+				scenarios: ['crowdsecurity/http-sensitive-files'],
+				since: Date.UTC(2026, 5, 15, 10, 5),
+				until: Date.UTC(2026, 5, 15, 14, 5),
+				country: 'NL',
+				network: { name: 'Example Hosting B.V.', number: 64500, range: '203.0.113.0/24' },
+				requests: 46,
+				methods: ['GET'],
+				statuses: [403, 404],
+				paths: ['/.env', '/.git/config', '/backup.zip'],
+				userAgents: ['Mozilla/5.0 (compatible; scanner/2.1)'],
+				targets: [{ type: 'node' }]
+			},
+			{
+				ip: '198.51.100.17',
+				scenarios: ['crowdsecurity/http-probing', 'crowdsecurity/http-cve-probing'],
+				since: Date.UTC(2026, 5, 15, 9, 40),
+				until: Date.UTC(2026, 5, 15, 13, 40),
+				country: 'US',
+				network: { name: 'Example Cloud Inc.', number: 64511, range: '198.51.100.0/24' },
+				requests: 112,
+				methods: ['GET', 'POST'],
+				statuses: [400, 404],
+				paths: ['/cgi-bin/luci', '/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php'],
+				cves: ['CVE-2017-9841'],
+				userAgents: ['python-requests/2.32.3'],
+				targets: [{ type: 'app', name: 'authelia' }, { type: 'node' }]
+			}
+		],
+		certificates: [
+			{ domains: [fqdn], resolver: 'ledns', issuer: "Let's Encrypt R12", issuedAt: now - 38 * DAY_MS, expiresAt: now + 52 * DAY_MS, usedBy: [{ type: 'node' }] },
+			{ domains: [`auth.${fqdn}`], resolver: 'le', issuer: "Let's Encrypt R13", issuedAt: now - 21 * DAY_MS, expiresAt: now + 69 * DAY_MS, usedBy: [{ type: 'app', name: 'authelia' }] },
+			{ domains: [`photos.${clusterDomain}`], resolver: 'le', issuer: "Let's Encrypt R12", issuedAt: now - 80 * DAY_MS, expiresAt: now + 10 * DAY_MS, usedBy: [] }
+		],
+		waiting: []
 	};
 };
 

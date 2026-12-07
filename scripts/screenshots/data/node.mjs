@@ -51,6 +51,8 @@ const nodeState = (getTopologies, { domain = 'univrs', setupCompleted = false, p
 		jobs,
 		users: userList,
 		sessions: sessionList,
+		twoFactor: Object.fromEntries(userList.map((user) => { return [user.username, users.twoFactor(user.username)]; })),
+		twoFactorSetup: { secret: users.TWO_FACTOR_SECRET, issuer: network.fqdn(domain), recoveryCodes: users.RECOVERY_CODES },
 		shares: shareList,
 		shareClients: clientList,
 		updates: [],
