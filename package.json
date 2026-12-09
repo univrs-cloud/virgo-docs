@@ -22,7 +22,7 @@
 		"@astrojs/starlight": "^0.43.2",
 		"astro": "^7.4.14",
 		"astro-auto-import": "^0.6.0",
-		"astro-broken-links-checker": "^1.1.0",
+		"astro-broken-links-checker": "^2.0.0",
 		"sharp": "^0.35.6"
 	},
 	"devDependencies": {
