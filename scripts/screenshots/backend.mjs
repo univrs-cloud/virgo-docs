@@ -134,6 +134,8 @@ const startBackend = async ({ uiDir, apiDir, appsDir }) => {
 		socket.emit('host:storage:importable', state.importable);
 		socket.emit('host:storage:snapshots', state.snapshots ?? {});
 		socket.emit('host:snapshotRules', state.snapshotRules ?? []);
+		socket.emit('host:replications', state.replications ?? {});
+		socket.emit('host:replications:received', state.receivedReplications ?? {});
 		socket.emit('host:certificate', state.certificate);
 		socket.emit('host:updates', state.updates);
 		socket.emit('host:cpu:sensors', state.cpuSensors);

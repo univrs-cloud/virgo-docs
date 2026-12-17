@@ -16,7 +16,7 @@ Every other page in the menu is for [administrators](/management/system/users/#r
 
 ## In a cluster
 
-What the whole cluster shares, such as its users, folders and the apps that serve the whole cluster, is managed on the node that holds the [virtual IP](/management/system/network/#interface). The other nodes show it, but adding, changing and restoring it is left to that node. Your own account is the exception: you can edit it on any node. Shortcuts follow their address: see [Shortcuts in a cluster](/management/resources/shortcuts/#in-a-cluster).
+What the whole cluster shares, such as its users, folders and the apps that serve the whole cluster, is managed on the node that holds the [virtual IP](/management/system/network/#interface). The other nodes show it, but adding, changing and restoring it is left to that node. Apps, folders and backup disks reach the other nodes through [replication](/management/resources/replication/), which you turn on for each of them. Your own account is the exception: you can edit it on any node. Shortcuts follow their address: see [Shortcuts in a cluster](/management/resources/shortcuts/#in-a-cluster).
 
 ## The menu
 

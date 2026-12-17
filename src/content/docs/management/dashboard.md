@@ -94,7 +94,7 @@ An adopted node has a green dot while it can be seen on your network, and a red 
 
 ![An adopted node's menu](../../../assets/management/dashboard-nodes.png)
 
-- **Hand over virtual IP:** when this node holds the virtual IP, move it to that node.
+- **Hand over virtual IP:** when this node holds the virtual IP, move it to that node, after a last [replication](/management/resources/replication/#taking-over).
 - **Take over virtual IP:** when that node holds the virtual IP, move it to this node.
 - **Remove node:** take the node out of the cluster. The virtual IP stays where it is.
 

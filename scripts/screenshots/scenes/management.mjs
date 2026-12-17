@@ -1,10 +1,11 @@
 import { SETTLE_MS, sleep, newPage, closePage, controlClock, open, setValue, followLink, openMenu, openModal, closeModal } from '../capture.mjs';
 import * as apps from '../data/apps.mjs';
-import { DOMAINS, BANNED_ADDRESS, fqdn, peerRequests, externalWaitingJob, externalAdoptedJob, externalDeclinedJob, externalBlockedJob, requestAcceptedJob, requestBlockedJob } from '../data/network.mjs';
+import { DOMAINS, BANNED_ADDRESS, fqdn, system as networkSystem, holdingPeer, adoptedPeers, externalPeers, discoveredPeers, peerRequests, externalWaitingJob, externalAdoptedJob, externalDeclinedJob, externalBlockedJob, requestAcceptedJob, requestBlockedJob } from '../data/network.mjs';
 import { nodeState } from '../data/node.mjs';
 import { upsCharging, upsOnBattery, upsMissing, upsUnreachable, upsFailed } from '../data/status.mjs';
 import * as serviceData from '../data/services.mjs';
 import * as settings from '../data/settings.mjs';
+import * as replication from '../data/replication.mjs';
 import * as shares from '../data/shares.mjs';
 import * as shortcuts from '../data/shortcuts.mjs';
 import * as snapshotRules from '../data/snapshot_rules.mjs';
@@ -709,6 +710,34 @@ const pages = {
 		await page.mouse.move(0, 0);
 		await sleep(SETTLE_MS);
 		await capture.region(page, [`${SNAPSHOT_RESTORE}`], 'app-snapshots-restore-folder-new', PADDING);
+		await closePage(page);
+	},
+	replication: async ({ browser, backend, capture, viewport }) => {
+		const names = [...apps.CORE_APP_NAMES, ...replication.REPLICATED_APPS, replication.NOT_REPLICATED_APP];
+		backend.setState({ ...appsNode(backend, { names }), peers: adoptedPeers(), externalPeers: externalPeers(), discovery: discoveredPeers('univrs', true), replications: replication.sent(apps.SNAPSHOT_CLOCK) });
+		const page = await signedInPage(browser, backend, viewport, users.owner());
+		await controlClock(page, apps.SNAPSHOT_CLOCK);
+		await open(page, backend.url, `/apps/${apps.EXAMPLE_APP}`, '#apps .details .item');
+		await waitForImages(page, '#apps .details img');
+		await page.click('#apps .details [data-app-tab="protection"]');
+		await page.waitForSelector('#apps .details .replication-switch', { visible: true });
+		await page.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'replication-protection');
+
+		backend.setState({ ...replication.asReplica(appsNode(backend, { names })), system: networkSystem('univrs', false), discovery: holdingPeer('univrs'), peers: adoptedPeers(), externalPeers: [], receivedReplications: replication.received(apps.SNAPSHOT_CLOCK) });
+		await open(page, backend.url, '/apps', APPS_PAGE);
+		await waitForImages(page, '#apps tbody img');
+		await page.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'replication-replica-apps');
+
+		await open(page, backend.url, `/apps/${apps.EXAMPLE_APP}`, '#apps .details .item');
+		await waitForImages(page, '#apps .details img');
+		await page.waitForSelector('#apps .details .snapshots', { visible: true });
+		await page.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'replication-replica-details');
 		await closePage(page);
 	},
 	traefik: async ({ browser, backend, capture, viewport }) => {

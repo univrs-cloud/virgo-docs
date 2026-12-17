@@ -8,7 +8,7 @@ sidebar:
 
 A snapshot is a read-only copy of a folder's files as they were at one moment. The node takes them by itself and removes old ones, following the folder's [snapshot rule](/management/resources/snapshot-rules/). A snapshot only takes up space for what has changed since it was taken, so keeping many of them costs little.
 
-In a folder's details, **Protection** says how its snapshots are taken and **Recovery** holds its restore points.
+In a folder's details, **Protection** says how its snapshots are taken and where they are [replicated](/management/resources/replication/), and **Recovery** holds its restore points.
 
 ## Snapshotting
 

@@ -8,7 +8,7 @@ sidebar:
 
 A snapshot is a read-only copy of an app's data as it was at one moment. The node takes them by itself and removes old ones, following the app's [snapshot rule](/management/resources/snapshot-rules/). A snapshot only takes up space for what has changed since it was taken, so keeping many of them costs little.
 
-In an app's details, **Protection** says how its snapshots are taken and **Recovery** holds its restore points.
+In an app's details, **Protection** says how its snapshots are taken and where they are [replicated](/management/resources/replication/), and **Recovery** holds its restore points.
 
 ![Nextcloud's snapshots](../../../../../../assets/management/app-snapshots.png)
 
