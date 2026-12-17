@@ -38,6 +38,8 @@ Under each node, a badge says how its replication is going:
 
 Under the badge, **Last replicated** says when the latest replication finished and **Oldest snapshot** how far back the node's restore points go.
 
+Replications that are **Failed** or **Behind** also show on the [Dashboard](/management/dashboard/#replication-problems), on the card of the node they go to.
+
 ## On the other nodes
 
 The other nodes in the cluster show what is replicated to them. On their **Apps**, **Folders** and **Time capsule** pages, a replicated app, folder or backup disk has the replicated icon in the **State** column. Those that exist on the node holding the virtual IP but are not replicated to this node have a crossed out icon and cannot be opened.

@@ -105,6 +105,7 @@ const UPS_ROW = '#resources-monitor .ups';
 const UPS_BADGE = `${UPS_ROW} u-badge`;
 const UPS_FAULT = `${UPS_ROW} > div:first-child > span + span`;
 const PEER_LIST = '#peer .node-list';
+const REPLICATION_PROBLEMS = '#peer u-badge[data-bs-toggle="menu"]';
 const PEER_EXTERNAL = '#peer-external';
 const BANS_CARD = '#bans';
 const BANS_LIST = '#bans-list';
@@ -959,6 +960,13 @@ const pages = {
 		await openMenu(page, '#peer [data-bs-toggle="menu"]', '#peer .menu.show');
 		await capture.region(page, [PEER_LIST, '#peer .menu.show'], 'dashboard-nodes', TIGHT_PADDING);
 		await closePage(page);
+
+		backend.setState({ ...dashboardNode('adopted'), replications: replication.problems(settings.WEATHER_CLOCK) });
+		const troubled = await signedInPage(browser, backend, viewport, users.owner());
+		await open(troubled, backend.url, '/', REPLICATION_PROBLEMS);
+		await openMenu(troubled, REPLICATION_PROBLEMS, '#peer .menu.show');
+		await capture.region(troubled, [PEER_LIST, '#peer .menu.show'], 'dashboard-replication-problems', TIGHT_PADDING);
+		await closePage(troubled);
 
 		backend.setState(dashboardNode('available'));
 		const adopting = await signedInPage(browser, backend, viewport, users.owner());

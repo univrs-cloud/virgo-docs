@@ -23,6 +23,18 @@ const sent = (now) => {
 	};
 };
 
+const problem = (nodeId, state, isBehind, now) => {
+	return { nodeId, isEnabled: true, state, sent: null, total: null, error: (state === 'failed' ? 'Could not reach the node.' : null), lastAttemptAt: now - 4 * MINUTE, nextAttemptAt: now + 6 * MINUTE, lastSucceededAt: now - 2 * DAY, oldestSnapshotAt: oldestSnapshotAt(), isBehind };
+};
+
+const problems = (now) => {
+	return {
+		[`messier/apps/${apps.EXAMPLE_APP}`]: [problem(SOURCE_ID, 'failed', true, now)],
+		'messier/apps/pihole': [problem(SOURCE_ID, 'failed', true, now)],
+		'messier/folders/photos': [problem(SOURCE_ID, 'succeeded', true, now), problem(EXTERNAL_ID, 'succeeded', true, now)]
+	};
+};
+
 const asReplica = (appState) => {
 	const replicated = [...REPLICATED_APPS, NOT_REPLICATED_APP];
 	return {
@@ -51,6 +63,7 @@ export {
 	REPLICATED_APPS,
 	NOT_REPLICATED_APP,
 	sent,
+	problems,
 	asReplica,
 	received
 };

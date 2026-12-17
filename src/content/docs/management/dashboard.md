@@ -140,6 +140,12 @@ And this node shows that it was blocked:
 
 Once accepted, each node lists the other with an **external** badge. Its menu only has **Remove node**, which stops the backups between the two nodes.
 
+### Replication problems
+
+When a [replication](/management/resources/replication/) to a node has failed or fallen behind, that node's card shows a warning badge with how many. It is red when at least one has failed, and orange when they are only behind. Select it to see the apps, folders and backup disks involved, each marked **Failed** or **Behind**, then select one to open its page.
+
+![Replication problems on an adopted node](../../../assets/management/dashboard-replication-problems.png)
+
 ## Apps and shortcuts
 
 Apps and [shortcuts](/management/resources/shortcuts/) are grouped by category. Select a card to open it.

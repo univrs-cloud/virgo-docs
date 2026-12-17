@@ -55,7 +55,7 @@ const catalogue = (appsDir) => {
 const runningApps = (entries, fqdn) => {
 	return {
 		configured: entries.map((app, index) => {
-			return { id: index + 1, type: 'app', name: app.name, title: app.title, category: app.category, icon: app.icon, canEmbed: app.embed ?? null };
+			return { id: index + 1, type: 'app', name: app.name, title: app.title, category: app.category, icon: app.icon, canEmbed: app.embed ?? null, dataset: `messier/apps/${app.name}` };
 		}),
 		containers: entries.map((app) => {
 			return {
