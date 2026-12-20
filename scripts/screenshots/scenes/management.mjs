@@ -726,6 +726,12 @@ const pages = {
 		await sleep(SETTLE_MS);
 		await capture.viewport(page, 'replication-protection');
 
+		await open(page, backend.url, '/apps', APPS_PAGE);
+		await waitForImages(page, '#apps tbody img');
+		await page.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
+		await capture.viewport(page, 'replication-apps');
+
 		backend.setState({ ...replication.asReplica(appsNode(backend, { names })), system: networkSystem('univrs', false), discovery: holdingPeer('univrs'), peers: adoptedPeers(), externalPeers: [], receivedReplications: replication.received(apps.SNAPSHOT_CLOCK) });
 		await open(page, backend.url, '/apps', APPS_PAGE);
 		await waitForImages(page, '#apps tbody img');

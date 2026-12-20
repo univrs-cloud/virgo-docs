@@ -38,6 +38,22 @@ Under each node, a badge says how its replication is going:
 
 Under the badge, **Last replicated** says when the latest replication finished and **Oldest snapshot** how far back the node's restore points go.
 
+## In the lists
+
+In the lists of apps, folders and backup disks, an icon next to the snapshots says how replication is going, taking the worst status among the nodes it goes to:
+
+- **Green:** **In sync** on every node.
+- **Gray:** **Waiting** or **Queued**.
+- **Orange:** **Behind**, **Interrupted** or **Paused** on at least one node.
+- **Red:** **Failed** on at least one node.
+- **Crossed out:** not replicated to any node.
+
+Hover over the icon to see each node with its status.
+
+While a replication is running, a bar takes the place of the snapshots, with how far it got across all the nodes it goes to. Hover over the percentage to see the nodes and how much has been sent.
+
+![Replication in the list of apps](../../../../assets/management/replication-apps.png)
+
 Replications that are **Failed** or **Behind** also show on the [Dashboard](/management/dashboard/#replication-problems), on the card of the node they go to.
 
 ## On the other nodes

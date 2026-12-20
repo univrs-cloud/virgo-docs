@@ -19,6 +19,9 @@ const sent = (now) => {
 		[`messier/apps/${apps.EXAMPLE_APP}`]: [
 			{ nodeId: SOURCE_ID, isEnabled: true, state: 'succeeded', sent: null, total: null, error: null, lastAttemptAt: null, nextAttemptAt: null, lastSucceededAt: now - 38 * MINUTE, oldestSnapshotAt: oldestSnapshotAt(), isBehind: false },
 			{ nodeId: EXTERNAL_ID, isEnabled: true, state: 'running', sent: 41.6 * GIB, total: 96.4 * GIB, error: null, lastAttemptAt: now - 52 * MINUTE, nextAttemptAt: null, lastSucceededAt: now - DAY, oldestSnapshotAt: oldestSnapshotAt(), isBehind: false }
+		],
+		'messier/apps/pihole': [
+			{ nodeId: SOURCE_ID, isEnabled: true, state: 'succeeded', sent: null, total: null, error: null, lastAttemptAt: null, nextAttemptAt: null, lastSucceededAt: now - 38 * MINUTE, oldestSnapshotAt: oldestSnapshotAt(), isBehind: false }
 		]
 	};
 };
