@@ -967,6 +967,36 @@ const pages = {
 		await capture.region(page, [PEER_LIST, '#peer .menu.show'], 'dashboard-nodes', TIGHT_PADDING);
 		await closePage(page);
 
+		backend.setState(replication.withNotReplicated(dashboardNode('adopted'), settings.WEATHER_CLOCK));
+		const handing = await signedInPage(browser, backend, viewport, users.owner());
+		await open(handing, backend.url, '/', '#peer .node');
+		await openMenu(handing, '#peer [data-bs-toggle="menu"]', '#peer .menu.show');
+		await handing.click('#peer .menu.show [data-action="handover"]');
+		await handing.waitForSelector('dialog.dialog[open]:not(.hiding)', { visible: true });
+		await handing.mouse.move(0, 0);
+		await sleep(SETTLE_MS);
+		await capture.region(handing, ['dialog.dialog[open]'], 'dashboard-handover', PADDING);
+		await closePage(handing);
+
+		const [holder] = adoptedPeers();
+		const standby = networkSystem('univrs', false);
+		const takeovers = [
+			['dashboard-takeover', { ...replication.withoutHere(dashboardNode('adopted')), system: standby, discovery: holdingPeer('univrs').map((peer) => { return { ...holder, ...peer }; }), externalPeers: [] }],
+			['dashboard-takeover-offline', { ...dashboardNode('adopted'), system: { ...standby, virtualIp: { ...standby.virtualIp, lastHolderId: holder.id } }, discovery: [], externalPeers: [] }]
+		];
+		for (const [name, state] of takeovers) {
+			backend.setState(state);
+			const taking = await signedInPage(browser, backend, viewport, users.owner());
+			await open(taking, backend.url, '/', '#peer .node');
+			await openMenu(taking, '#peer [data-bs-toggle="menu"]', '#peer .menu.show');
+			await taking.click('#peer .menu.show [data-action="promote"]');
+			await taking.waitForSelector('dialog.dialog[open]:not(.hiding)', { visible: true });
+			await taking.mouse.move(0, 0);
+			await sleep(SETTLE_MS);
+			await capture.region(taking, ['dialog.dialog[open]'], name, PADDING);
+			await closePage(taking);
+		}
+
 		backend.setState({ ...dashboardNode('adopted'), replications: replication.problems(settings.WEATHER_CLOCK) });
 		const troubled = await signedInPage(browser, backend, viewport, users.owner());
 		await open(troubled, backend.url, '/', REPLICATION_PROBLEMS);

@@ -53,6 +53,7 @@ const run = async () => {
 	const browser = await puppeteer.launch({
 		executablePath: CHROME_PATH,
 		headless: true,
+		args: ['--disable-site-isolation-trials'],
 		defaultViewport: VIEWPORT
 	});
 	const completed = [];

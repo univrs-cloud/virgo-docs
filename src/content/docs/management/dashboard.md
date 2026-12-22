@@ -58,7 +58,7 @@ The node records CPU, RAM and network every second and keeps the last hour, even
 - Select anywhere else on the bar to move the box there.
 - Double-click the bar to go back to the last 10 minutes.
 
-Hover over any of the charts to see the time and every reading at that moment. A line marks the same moment on all three charts.
+Hover over any of the charts to see the time and every reading at that moment, including the processor's temperature. A line marks the same moment on all three charts.
 
 ![Hovering over the CPU chart](../../../assets/management/dashboard-status-hover.png)
 
@@ -94,9 +94,25 @@ An adopted node has a green dot while it can be seen on your network, and a red 
 
 ![An adopted node's menu](../../../assets/management/dashboard-nodes.png)
 
-- **Hand over virtual IP:** when this node holds the virtual IP, move it to that node, after a last [replication](/management/resources/replication/#taking-over).
-- **Take over virtual IP:** when that node holds the virtual IP, move it to this node.
-- **Remove node:** take the node out of the cluster. The virtual IP stays where it is.
+- **Hand over virtual IP:** when this node holds the virtual IP, move it to that node. See [Moving the virtual IP](#moving-the-virtual-ip).
+- **Take over virtual IP:** when that node holds the virtual IP, or was the last to hold it, move it to this node.
+- **Remove node:** take the node out of the cluster. The virtual IP stays where it is. While no node holds the virtual IP, nodes cannot be removed: take it over first.
+
+### Moving the virtual IP
+
+The apps, folders and backup disks of the cluster run on the node that holds the virtual IP, so they move together with it. Both **Hand over virtual IP** and **Take over virtual IP** say what is about to happen and ask you to confirm.
+
+On the node that holds the virtual IP, **Hand over virtual IP** moves it to the other node:
+
+![Confirming the handover to another node](../../../assets/management/dashboard-handover.png)
+
+On another node, **Take over virtual IP** moves it to that node:
+
+![Confirming the takeover from another node](../../../assets/management/dashboard-takeover.png)
+
+While both nodes are running, the message lists the apps, folders and backup disks that are not [replicated](/management/resources/replication/) to the node taking over. Their latest data stays on the node that held the virtual IP, and they cannot be used until that node holds it again. To move them too, cancel, turn their replication on and wait until they are **In sync**.
+
+The apps, folders and backup disks cannot be used while the virtual IP is moving, and a spinning gear takes the place of the menu on the adopted nodes. See [Taking over](/management/resources/replication/#taking-over) for what happens step by step, and for taking over from a node that stopped working.
 
 ### External backup nodes
 

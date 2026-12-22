@@ -6,6 +6,7 @@ const DAY = 24 * 60 * MINUTE;
 const GIB = 1024 ** 3;
 const REPLICATED_APPS = [apps.EXAMPLE_APP, 'pihole'];
 const NOT_REPLICATED_APP = 'gitea';
+const NOT_REPLICATED_FOLDER = 'Public';
 const SOURCE_ID = adoptedPeers()[0].id;
 const EXTERNAL_ID = externalPeers()[0].id;
 
@@ -38,6 +39,28 @@ const problems = (now) => {
 	};
 };
 
+const withNotReplicated = (node, now) => {
+	const datasets = [
+		...REPLICATED_APPS.map((name) => { return `messier/apps/${name}`; }),
+		...node.shares.filter((share) => { return share.dataset && share.comment !== NOT_REPLICATED_FOLDER; }).map((share) => { return share.dataset; })
+	];
+	return {
+		...node,
+		configured: node.configured.map((entry) => { return (entry.name === NOT_REPLICATED_APP ? { ...entry, hasDataset: true } : entry); }),
+		replications: Object.fromEntries(datasets.map((dataset) => {
+			return [dataset, [{ nodeId: SOURCE_ID, isEnabled: true, state: 'succeeded', sent: null, total: null, error: null, lastAttemptAt: null, nextAttemptAt: null, lastSucceededAt: now - 38 * MINUTE, oldestSnapshotAt: oldestSnapshotAt(), isBehind: false }]];
+		}))
+	};
+};
+
+const withoutHere = (node) => {
+	return {
+		...node,
+		configured: node.configured.map((entry) => { return (entry.name === NOT_REPLICATED_APP ? { ...entry, hasDataset: false } : entry); }),
+		shares: node.shares.map((share) => { return (share.comment === NOT_REPLICATED_FOLDER ? { ...share, hasDataset: false } : share); })
+	};
+};
+
 const asReplica = (appState) => {
 	const replicated = [...REPLICATED_APPS, NOT_REPLICATED_APP];
 	return {
@@ -67,6 +90,8 @@ export {
 	NOT_REPLICATED_APP,
 	sent,
 	problems,
+	withNotReplicated,
+	withoutHere,
 	asReplica,
 	received
 };

@@ -38,13 +38,13 @@ A paused app keeps its rule, and follows it again when resumed. A disabled app h
 
 **Recovery** lists the app's restore points. Snapshots taken at the same moment by different schedules, such as the daily and the monthly one at midnight on the first of the month, are shown together as one restore point.
 
-Each restore point shows the schedules that keep it: **Frequently**, **Hourly**, **Daily**, **Monthly** or **Yearly**. **Update** marks the snapshot the node takes right before it [updates the app](/management/resources/apps/#updating-an-app). Only the one from the latest update is kept.
+Each restore point shows the schedules that keep it: **Frequently**, **Hourly**, **Daily**, **Monthly** or **Yearly**. **Update** marks the snapshot the node takes right before it [updates the app](/management/resources/apps/#updating-an-app). Only the one from the latest update is kept. **Handover** marks the snapshot taken right before the [virtual IP moved](/management/resources/replication/#taking-over) to another node. It is removed once newer snapshots have been replicated.
 
 ### Timeline
 
 The timeline lists the restore points from the newest at the top to the oldest at the bottom.
 
-Hourly restore points are grouped under their day, **Today**, **Yesterday** or a date, and show only their time. The others show when they were taken: a daily one its day, a monthly or yearly one its month, and an update its day and time.
+Hourly restore points are grouped under their day, **Today**, **Yesterday** or a date, and show only their time. The others show when they were taken: a daily one its day, a monthly or yearly one its month, and an update or a handover its day and time.
 
 Under each restore point are how long ago it was taken and how much space it takes up, which is the data that only this restore point still holds. A hollow dot holds nothing that the others do not.
 

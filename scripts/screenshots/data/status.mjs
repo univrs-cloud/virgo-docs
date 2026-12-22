@@ -7,6 +7,7 @@ const JOB = { from: 210, to: 150 };
 const EARLIER_COPY = { from: 2100, to: 1920 };
 const BACKUP = { from: 60, to: 0 };
 const ARC_START = 2.4;
+const IDLE_TEMPERATURE = 38;
 const ARC_GROWTH_PER_SECOND = 0.0012;
 
 const random = (seed) => {
@@ -53,6 +54,7 @@ const statsHistory = () => {
 			cpu: Math.round(Math.min(baseLoad + transferLoad + jobLoad + spikeLoad, 100) * 10) / 10,
 			memory: Math.round(memory * GIB),
 			arc: Math.round(arc * GIB),
+			cpuSensors: { temperature: IDLE_TEMPERATURE + (isWorking ? 9 : 0) + ((isCopying || isUploading || isBackingUp) ? 3 : 0) },
 			rx: Math.round(isUploading ? transfer * MIB : (isBackingUp ? (15.2 + (next() * 1.6)) * MIB : ((18 + (next() * 50)) * KIB) + (isCopying ? (0.8 + next() * 0.6) * MIB : 0))),
 			tx: Math.round(isCopying ? transfer * MIB : (isBackingUp ? (8.8 + (next() * 1.2)) * MIB : ((9 + (next() * 30)) * KIB) + (isUploading ? (0.7 + next() * 0.5) * MIB : 0)))
 		};
