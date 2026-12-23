@@ -12,6 +12,8 @@ sidebar:
 
 For each folder, the list shows its name and path, how many computers have it open right now, how much data it receives and sends per second, its capacity, how much of it is used, its [snapshots](/management/resources/folders/snapshots/) and a switch that turns it on or off. The dot on its icon is green while it is on. Hover over the number of computers to see who is connected and from which address. The first icon in the snapshots column says whether snapshots are enabled, paused or disabled, and the second how the folder's [replication](/management/resources/replication/#in-the-lists) is going, followed by the space the snapshots take up; hover over an icon for details. Sort the list by name, traffic, capacity, usage or snapshots with the arrows in the column headers, and use **Search** to find a folder by its name, path or users.
 
+Narrow the list down with the [filter button](/management/#searching-and-filtering) next to **Search**: **State** for whether the folder is on, **Access** for whether it is limited to authorized users or open to guests, **Clients** for whether any computer has it open, **Snapshots** for whether its snapshots are enabled, paused or disabled, and **Replication** for whether it is replicated.
+
 ![Who has a folder open](../../../../../assets/management/folders-clients.png)
 
 ## Opening a folder

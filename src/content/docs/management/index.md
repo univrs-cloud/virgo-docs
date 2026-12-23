@@ -30,6 +30,16 @@ Collapsed, the menu shows only icons. Hover over one to see its name. Select the
 
 The menu stays the way you left it in this browser. When it is longer than the screen, scroll it: a shadow at its top or bottom edge shows there is more in that direction.
 
+## Searching and filtering
+
+Lists have a **Search** field, and many have a filter button next to it. Its choices come in groups, and each choice shows how many items it matches. Select a choice to turn it on, and again to turn it off.
+
+- In a group with only two choices, turning one on turns the other off. In a larger group, several can be on together.
+- With choices on in more than one group, the list shows only the items that match all of those groups.
+- **Any** clears its own group, and **Reset filters** clears them all.
+
+The filter button counts the choices in use, and the number above the list says how many of the items are shown. The filters stay on in this browser until you clear them.
+
 ## Theme
 
 Open the account menu with your name to choose how the interface looks:

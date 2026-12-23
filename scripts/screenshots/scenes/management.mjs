@@ -434,23 +434,9 @@ const pages = {
 	apps: async ({ browser, backend, capture, viewport }) => {
 		const example = `#app-center .item[data-name="${apps.EXAMPLE_APP}"]`;
 		const exampleContainer = `${apps.EXAMPLE_APP}-${apps.EXAMPLE_APP}`;
-		const node = appsNode(backend);
-		backend.setState(node);
+		backend.setState(appsNode(backend));
 		const page = await appsPage(browser, backend, viewport);
 		await capture.viewport(page, 'apps');
-
-		backend.broadcast('/docker', 'app:containers', node.containers.map((container) => {
-			return (container.labels.comDockerComposeProject === STOPPED_APP ? { ...container, state: 'exited' } : container);
-		}));
-		await sleep(SETTLE_MS);
-		await openMenu(page, `${APP_FILTER} [data-bs-toggle="menu"]`, APP_FILTER_MENU);
-		await page.click(`${APP_FILTER_MENU} [data-filter-key="status"][data-value="running"]`);
-		await sleep(SETTLE_MS);
-		await capture.region(page, ['#apps .search', APP_FILTER, '#apps table', APP_FILTER_MENU], 'apps-filter', PADDING);
-		await page.click(`${APP_FILTER_MENU} [data-action="reset-filters"]`);
-		await page.keyboard.press('Escape');
-		backend.broadcast('/docker', 'app:containers', node.containers);
-		await sleep(SETTLE_MS);
 
 		await openAppCenter(page);
 		await capture.region(page, ['#app-center'], 'app-center', PADDING);
@@ -460,6 +446,21 @@ const pages = {
 		await sleep(SETTLE_MS);
 		await capture.region(page, ['#app-install'], 'app-install', PADDING);
 		await closePage(page);
+
+		const filterNode = appsNode(backend, { names: [...apps.CORE_APP_NAMES, ...replication.REPLICATED_APPS, replication.NOT_REPLICATED_APP], updatable: apps.EXAMPLE_APP });
+		backend.setState({
+			...filterNode,
+			containers: filterNode.containers.map((container) => { return (container.labels.comDockerComposeProject === STOPPED_APP ? { ...container, state: 'exited' } : container); }),
+			peers: adoptedPeers(),
+			externalPeers: externalPeers(),
+			replications: replication.sent(settings.WEATHER_CLOCK)
+		});
+		const filtered = await appsPage(browser, backend, viewport);
+		await openMenu(filtered, `${APP_FILTER} [data-bs-toggle="menu"]`, APP_FILTER_MENU);
+		await filtered.click(`${APP_FILTER_MENU} [data-filter-key="status"][data-value="running"]`);
+		await sleep(SETTLE_MS);
+		await capture.region(filtered, ['#apps .search', APP_FILTER, '#apps table', APP_FILTER_MENU], 'apps-filter', PADDING);
+		await closePage(filtered);
 
 		backend.setState(appsNode(backend, { domain: 'custom' }));
 		const custom = await appsPage(browser, backend, viewport);

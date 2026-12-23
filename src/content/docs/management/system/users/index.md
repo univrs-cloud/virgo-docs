@@ -24,6 +24,8 @@ Only the owner can give a user the administrator role.
 
 ![The users list](../../../../../assets/management/users.png)
 
+Narrow the list down with the [filter button](/management/#searching-and-filtering) next to **Search**: **State** for whether the user is locked, **Two-factor authentication** for whether it is on, **Shell access** for whether they can use the node's command line, and **Sessions** for whether they have the node open right now, are signed in without having it open, or are not signed in at all.
+
 Open a user's menu to manage them:
 
 ![A user's menu](../../../../../assets/management/users-menu.png)
