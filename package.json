@@ -19,15 +19,15 @@
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.8",
-		"@astrojs/starlight": "^0.43.3",
-		"astro": "^7.5.1",
+		"@astrojs/starlight": "^0.43.4",
+		"astro": "^7.5.3",
 		"astro-auto-import": "^0.6.0",
 		"astro-broken-links-checker": "^2.0.0",
 		"sharp": "^0.35.6"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"puppeteer-core": "^26.1.0",
+		"puppeteer-core": "^26.3.0",
 		"typescript": "^6.0.3"
 	},
 	"allowScripts": {
