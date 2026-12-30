@@ -9,13 +9,24 @@ Open MailServer's details to manage the mail it handles.
 
 ## Domains
 
-**Domains** lists the domains MailServer receives mail for, with how many accounts and aliases each has. Select **New domain** to add one. Adding a domain creates its DKIM key, which signs the mail sent from it so receiving servers can trust it. Once it is added, a notification stays open until you close it, because mail for the domain only works after its DNS records are in place and the mail ports are forwarded on your router. Select **Show me how** in it for both steps.
+**Domains** lists the domains MailServer receives mail for, with how many accounts and aliases each has. Select **New domain** to add one. Adding a domain creates its DKIM key, which signs the mail sent from it so receiving servers can trust it. Once it is added, a notification stays open until you close it, because mail for the domain only works after its DNS records are in place and the mail ports are forwarded on your router. Select **Show me how** in it for both steps, and **Check** there once you have added the records, to see which ones are set up.
 
 ![Setting up a new domain](../../../../../assets/management/app-mail-domain-setup.png)
 
 ![MailServer's domains](../../../../../assets/management/app-mail-domains.png)
 
-Select **DNS records** under a domain to see every record to add to that domain's DNS, with its type, name and value: where its mail is delivered, which servers may send it, its DKIM key, what to do with mail that fails those checks, and how mail apps find their settings. The domain MailServer runs on also needs its mail host pointed at your public IP address, and your internet provider has to point that address back to the mail host. A domain without a key is marked in orange: select **Create DKIM key** in its menu. **New DKIM key** replaces the key; the old record stops working, so update the DNS right away. **Delete** removes the domain and its key, once it has no accounts or aliases left.
+Select **DNS records** under a domain to see every record to add to that domain's DNS, with its type, name and value: where its mail is delivered, which servers may send it, its DKIM key, what to do with mail that fails those checks, and how mail apps find their settings. The domain MailServer runs on also needs its mail host pointed at your public IP address, and your internet provider has to point that address back to the mail host.
+
+Opening the records also checks them, and **Status** shows the result for each one:
+
+- **Set up:** the record is in place.
+- **Different:** a record exists, but with another value, shown under **Found instead**. An address proxied by Cloudflare also shows as different, because it points to Cloudflare instead of your network.
+- **Missing:** there is no such record yet.
+- **Could not check:** the lookup failed. Try again later.
+
+After changing a record, select **Check** next to **DNS records** to look again. A change can take a few hours to show.
+
+A domain without a key is marked in orange: select **Create DKIM key** in its menu. **New DKIM key** replaces the key; the old record stops working, so update the DNS right away. **Delete** removes the domain and its key, once it has no accounts or aliases left.
 
 ## Accounts
 

@@ -629,15 +629,52 @@ const nextcloudAccounts = (now) => {
 };
 
 const MAIL_APP = 'mailserver';
+const MAIL_DOMAIN = 'example.com';
 const DKIM_RECORD = 'v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu3Rk8vN2yQe5Lx1mPz7cW4hJ0aT9bF6sK2dG8nR1vXqYpE5oU3iL7wC4zM9tB0jH6eA2kS8fD1gN5rV3xQ7yP4lT9uO0iW6cE2bZ1mK8nJ5hG3aF7dS9qR4tY0vX2wU6pL1oI8kM3jH5gB7cN9zE0rT4yQ6sA2dF8hW1vK3mP5nL7xJ9bG0cR2tY4uI6oE8aS1dF3gH5jK7lZ9xC0vB2nM4qW6eR8tY1uI3oP5aS7dF9gH0jK2lZ4xC6vB8nM1qW3eR5tY7uI9oP0aS2dF4gH6jK8lZ1xC3vB5nM7qW9eR0tY2uI4oP6aS8dF1gH3jK5lZ7xC9vB0nM2qW4eR6tY8uI1oP3aS5dF7gH9jQIDAQAB';
+
+const mailDnsRecords = (domain, dkimRecord) => {
+	const mailHost = `mail.${MAIL_DOMAIN}`;
+	return [
+		{ type: 'MX', name: domain, value: mailHost },
+		{ type: 'TXT', name: domain, value: 'v=spf1 mx -all' },
+		...(dkimRecord ? [{ type: 'TXT', name: `dms._domainkey.${domain}`, value: dkimRecord }] : []),
+		{ type: 'TXT', name: `_dmarc.${domain}`, value: 'v=DMARC1; p=quarantine' },
+		{ type: 'SRV', name: `_imaps._tcp.${domain}`, value: `0 1 993 ${mailHost}` },
+		{ type: 'SRV', name: `_submissions._tcp.${domain}`, value: `0 1 465 ${mailHost}` },
+		{ type: 'SRV', name: `_autodiscover._tcp.${domain}`, value: `0 1 443 autodiscover.${MAIL_DOMAIN}` },
+		{ type: 'TXT', name: domain, value: `mailconf=https://autoconfig.${MAIL_DOMAIN}/mail/config-v1.1.xml` },
+		...(domain === MAIL_DOMAIN ? [
+			{ type: 'A', name: mailHost, value: null },
+			{ type: 'A', name: `autoconfig.${MAIL_DOMAIN}`, value: null },
+			{ type: 'A', name: `autodiscover.${MAIL_DOMAIN}`, value: null },
+			{ type: 'PTR', name: null, value: mailHost }
+		] : [])
+	];
+};
+
+const mailDomain = (name, { hasDkim, accounts = 0, aliases = 0 }) => {
+	return { name, dkim: (hasDkim ? { selector: 'dms' } : null), records: mailDnsRecords(name, (hasDkim ? DKIM_RECORD : null)), accounts, aliases };
+};
+
+const mailDnsChecks = () => {
+	return {
+		[MAIL_DOMAIN]: mailDnsRecords(MAIL_DOMAIN, DKIM_RECORD).map((record) => {
+			if (record.value?.startsWith('v=DMARC1')) {
+				return { ...record, status: 'different', found: ['v=DMARC1; p=none'] };
+			}
+
+			return { ...record, status: (record.name?.startsWith('_submissions') ? 'missing' : 'valid') };
+		})
+	};
+};
 
 const mailserver = () => {
 	return {
-		defaultDomain: 'example.com',
+		defaultDomain: MAIL_DOMAIN,
 		defaultLimit: 32212 * 1024 * 1024,
 		domains: [
-			{ name: 'example.com', dkim: { selector: 'dms', record: DKIM_RECORD }, accounts: 3, aliases: 3 },
-			{ name: 'example.org', dkim: null, accounts: 1, aliases: 0 }
+			mailDomain(MAIL_DOMAIN, { hasDkim: true, accounts: 3, aliases: 3 }),
+			mailDomain('example.org', { hasDkim: false, accounts: 1 })
 		],
 		accounts: [
 			{ email: 'contact@example.org', quota: null, limit: 30 * GIB, used: 0.4 * GIB },
@@ -769,6 +806,8 @@ export {
 	nextcloudAppUpdates,
 	nextcloudAccounts,
 	MAIL_APP,
+	mailDomain,
+	mailDnsChecks,
 	mailserver,
 	traefik,
 	ROLLBACK_APP,

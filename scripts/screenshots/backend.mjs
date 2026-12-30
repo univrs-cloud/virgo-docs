@@ -273,6 +273,10 @@ const startBackend = async ({ uiDir, apiDir, appsDir }) => {
 				socket.emit('app:mailserver', state.mailserver);
 			}
 		});
+		socket.on('app:mailserver:dns:check', (config, acknowledge) => {
+			const records = state.mailDnsChecks?.[config?.domain];
+			acknowledge?.(records ? { status: 'succeeded', records } : { status: 'failed', message: 'Nothing to check.' });
+		});
 		socket.on('app:traefik:fetch', () => {
 			if (state.traefik) {
 				socket.emit('app:traefik', state.traefik);
